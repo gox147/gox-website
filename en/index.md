@@ -147,7 +147,7 @@ Passing a **function** as a prop makes it a reactive binding (`value={() => x()}
 
 ## Versions and Current Status
 
-Current version **v0.28.0** (2026-11-20). Version-by-version history lives under [**Changelog**](/en/release/changelog) in the navigation bar; what changed in the current release is on [**Latest Release**](/en/release/).
+Current version **v0.29.0** (2026-12-09). Version-by-version history lives under [**Changelog**](/en/release/changelog) in the navigation bar; what changed in the current release is on [**Latest Release**](/en/release/).
 
 ::: info Known Gaps
 Rich text (inline mixed styling) is not yet wrapped (virtualized long lists landed as [`<scroll vlist>`](/en/components/layout#scroll)) — the table / tree / tooltip / icon / spinner / tabs data-display and feedback widgets all landed in 0.9.0; parts of the native-capability layer that depend on real devices (camera / location / photo library / permissions) honestly report `unsupported` on desktop; on mobile they are provided by the platform shell projects (Android verified on emulator, iOS pending, HarmonyOS still stubbed). See [Limitations and Common Pitfalls](/en/components/limits) for the itemized list.

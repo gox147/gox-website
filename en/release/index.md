@@ -1,11 +1,11 @@
 ---
 title: Latest Release
-description: The current Gox release, v0.28.0 — what changed, which numbers moved and where the known gaps are; full history lives in the changelog.
+description: The current Gox release, v0.29.0 — what changed, which numbers moved and where the known gaps are; full history lives in the changelog.
 ---
 
 # Latest Release
 
-Current release: **v0.28.0** (2026-11-20). This page covers the **most recent release only**; every earlier version is in the [changelog](/en/release/changelog).
+Current release: **v0.29.0** (2026-12-09). This page covers the **most recent release only**; every earlier version is in the [changelog](/en/release/changelog).
 
 ::: tip Three ways to look up a version
 - **This site**: this page + the [changelog](/en/release/changelog) (everything, newest first)
@@ -19,55 +19,77 @@ Current release: **v0.28.0** (2026-11-20). This page covers the **most recent re
 
 | What you care about | The answer for this release |
 | --- | --- |
-| Is upgrading worth it | `npm i -g @goxjs/goxjs@latest` — conformance keeps climbing and startup got faster again; no code changes needed |
-| Language conformance | test262 built-ins **81.7% → 82.2%** (+128 cases), language **87.0%**, overall **84.3% → 84.6%**, with **zero regressions** |
-| Startup time | First GC no longer blocks window creation (first frame -22%), X11 connect warm-up (first frame -4.7 to 8.2%), built-in `length` no longer builds per-item maps |
-| Measurement discipline | A paired A/B tool `perf-ab.sh` and an **allocation budget gate** land; performance commits must carry paired data |
-| Any pitfalls | No breaking changes; one optimisation (linear-scan key markers) was **disproved and reverted** after 20 rounds and recorded as a negative result |
+| Is upgrading worth it | `npm i -g @goxjs/goxjs@latest` — two new modules (`gx/agent` agent side, `gx/sunshine` streaming control plane), another notch off the first frame; your scripts and GUI code stay as they are |
+| Language conformance | test262 built-ins **82.2% → 82.4%**, language **87.0%**, overall **84.6% → 84.7%**, with **zero regressions** |
+| Startup and present | Window-creation round trips **4 → 3 → 2** (two independent batches), X11 4K full-frame pixel copy **-52.03%**, built-in `length` table **-10.30%** |
+| New capability | `gx/agent` agent side (screen capture + input injection + H.264/H.265 hardware encoding), `gx/sunshine` control plane (pairing PIN / game library / competitive profile push / Moonlight launch command) |
+| Any pitfalls | No breaking changes; one "closure-level this memo" optimisation was **disproved and archived** after four iterations; the streaming data plane (real-machine 4K60) is **not verified** in this round |
 
 </div>
 
 ## Highlights {#rel-highlights}
 
-### Promise combinators rewritten for interleaving
+### Agent side and streaming control plane join mainline
 
-`PerformPromiseAll` / `AllSettled` / `Any` / `Race` shared one batch-collection path, which drifted from the specified
-ordering. This release aligns each combinator with the spec's **interleaved timing** ("call `then` one by one, take the
-`resolveElement` closure one by one") and removes the shared path entirely — a root-cause fix rather than patches for
-failing cases. built-ins gained +128 cases because of it.
+This release moves remote-control capability into the runtime mainline as two built-in modules:
 
-### First-frame startup work
+- `gx/agent` — agent side: screen capture, input injection, H.264/H.265 video streaming (NVENC / QSV / VAAPI hardware encoding preferred); Linux via X11/XTEST, Windows via syscalls, other platforms **degrade honestly**;
+- `gx/sunshine` — streaming control plane: pairing PIN, client management, game library add/remove, competitive profile push and restart, Moonlight launch-command generation.
+
+Documentation ships with it: `docs/agent-guide.md` (capabilities and permissions), the [4K 60fps competitive streaming route analysis](https://github.com/14752222/Gox/blob/main/docs/4k60-competitive-streaming-roadmap.md), and `docs/sunshine-hybrid-deploy.md` (Gox control plane + Sunshine data plane + Moonlight client).
+
+> **The gap is stated here**: the control plane is verified against a mock TLS server; the real-machine 4K60 data plane
+> needs a GPU host, which this sandbox (Xvfb, no GPU) cannot provide — **there is no measured data for that part in this round**.
+
+### Two rounds off the window-creation round trip
 
 <div class="rel-table-wrap">
 
 | Change | Result |
 | --- | --- |
-| First GC no longer blocks on the window round trip | First frame -1.9ms / -22% (public figure -1.2ms / -6.7%) |
-| Built-in `length` no longer builds a map per property | Interpreter init -23.7% (reproducible in 10/10 runs) |
-| X11 connect warm-up (connect before starting font prefetch) | First frame -0.46 to 0.82ms / -4.7 to 8.2% |
+| Two `InternAtom` calls during window creation pipelined | First-frame synchronous round trips **4 → 3**, that segment **-40.6%** (12/15 runs) |
+| Lazy keyboard-map construction | Round trips **3 → 2**, that segment **-9.5%** (10/15 runs) |
 
 </div>
 
-> One further optimisation — removing the linear scan for key markers — measured only -0.13% over 20 paired runs,
-> below threshold, and was **reverted**. The negative result is recorded in the release notes; no unproven gain is
-> reported as a win.
+Both are independent batches, each carrying same-machine paired A/B data; together they halve the synchronous round trips
+in the window-creation phase.
 
-### Measurement discipline and GPU
+### Runtime and present path
 
-- New same-machine paired A/B tool `perf-ab.sh`: interleaved sampling + commit/dirty identity + threshold gate
-- New **allocation budget gate** (`fib28` 403,269 allocations / `SetupGlobals` 2,102, wired into CI on three platforms)
-- Performance A/B contract `abcontract` in commit-msg and CI: performance commits must carry paired data
-- Root-caused the delayed SIGSEGV in the full `gfx` `-tags gpu` suite (wgpu `RequestAdapter` dlopens the real Vulkan
-  loader via goffi; the loader spawns a native thread and the suite crashed around case 150); the probe is now explicit
-  opt-in via `GOX_GPU_PROBE=1`, and the full suite (415.6s) is green
+- **Built-in `length` table** grouped by root + zero-copy decode: `SetupGlobals` **-10.30%** (9/10 runs), binary size **-4KB**, allocation count unchanged;
+- **X11 present pixel copy** re-packed on 32-bit words + buffer reuse: 4K full frame **-52.03%** (8/8 runs), first frame **-2.75%**.
+
+### Correctness work
+
+- `JSON.parse` `reviver` path splits on `IsArray` (`InternalizeJSONProperty`), closing revoked-proxy semantics;
+- Revoked proxy residuals: `IsConcatSpreadable` read through the `get` trap (lazy revoke takes effect), same issue on the `JSON.stringify` side;
+- Proxy `trap` / revoked validation completed: nested forwarding, invariant checks, `receiver` semantics;
+- `Temporal` argument and `options` validation gaps closed.
+
+### Measurement discipline and tooling
+
+- **Per-opcode cost table** reports for the first time: `fib28` 12.86M instructions / 7.9ns per instruction — the denominator for later work;
+- `buildinfo` now separates "benchmark run artefacts" from "source changes" — running a benchmark no longer dirties the next build;
+- The test262 clustering script gained a `--by-error` signature dimension, grouping gaps by cause instead of by file;
+- The built-in `length` table completeness gate is registered as a named CI step.
+
+> One "closure-level this memo" optimisation was **disproved** by A/B after four iterations; it is archived together with
+> the "no cache" control group — an unproven gain is not reported as a win.
+
+### GPU present verification
+
+Both the resize-reconfigure path (`acquireSwap` runtime `Unconfigure`/`Configure` branch, `ensureTargets` rebuilding for the
+new size) and the dirty-region `ShowRegions` path now have real-window present verification, hardening the A path down to
+"pixels actually visible".
 
 ## Compatibility
 
 | Item | Impact |
 | --- | --- |
-| Public API | During 0.x a minor release may break things — run your own tests before upgrading |
+| Public API | Two new modules (`gx/agent`, `gx/sunshine`), nothing removed; during 0.x a minor release may break things — run your own tests before upgrading |
 | Scripts | No breaking changes in this release |
-| npm | Main package and the four mobile sub-packages move to `0.28.0` together |
+| npm | Main package and the four mobile sub-packages move to `0.29.0` together |
 | Scaffolding | The `gox create` template keeps `@goxjs/goxjs: latest`, following npm's latest release |
 
 ## Upgrade

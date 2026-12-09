@@ -6,9 +6,9 @@ description: Every Gox release, one card per version — newest first, with rele
 # Changelog
 
 <div class="docs-version-banner" role="note">
-  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.28.0</b>.</span>
+  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.29.0</b>.</span>
   <a href="https://github.com/14752222/Gox/releases/latest">Latest release</a>
-  <a href="../release/#rel-highlights">What changed in 0.28.0</a>
+  <a href="../release/#rel-highlights">What changed in 0.29.0</a>
 </div>
 
 Every Gox release, **newest first**, one card per version. The card header carries the version, release date and tags;
@@ -25,6 +25,7 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 ## Version index
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-29-0">0.29.0</a><span>2026-12-09</span></li>
   <li><a href="./changelog#v0-28-0">0.28.0</a><span>2026-11-20</span></li>
   <li><a href="./changelog#v0-27-0">0.27.0</a><span>2026-11-19</span></li>
   <li><a href="./changelog#v0-26-0">0.26.0</a><span>2026-11-18</span></li>
@@ -58,6 +59,13 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 </ul>
 
 ## All versions
+
+<div class="rel-entry" id="v0-29-0">
+<h2>0.29.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-09</span><span class="rel-tag">new capability</span><span class="rel-tag">performance</span><span class="rel-tag">test262</span><span class="rel-tag">tooling</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/v0.29.0">Release notes</a></div>
+<p class="rel-summary">Agent side and streaming control plane join the mainline, window-creation round trips go 4 to 3 to 2, and X11 present drops 52% — <strong>24 commits</strong> on <code>main</code> since v0.28.0. (1) <strong>New capability</strong>: <code>gx/agent</code> (screen capture, input injection, H.264/H.265 hardware encoding preferred; Linux via X11+XTEST, Windows via syscalls, other platforms degrade honestly) and <code>gx/sunshine</code> (pairing PIN, client management, game library, competitive profile push and restart, Moonlight launch command) are now part of the runtime, documented in <code>docs/agent-guide.md</code>, the 4K60 competitive streaming route analysis and <code>docs/sunshine-hybrid-deploy.md</code>. The control plane is verified against a mock TLS server; the real-machine 4K60 data plane needs a GPU host, so <strong>it is not measured in this round</strong>. (2) <strong>First-frame startup</strong>: two <code>InternAtom</code> calls during window creation are pipelined (round trips <strong>4 to 3</strong>, that segment -40.6%, 12 of 15 runs) and keyboard-map construction is now lazy (<strong>3 to 2</strong>, -9.5%, 10 of 15 runs). (3) <strong>Runtime and present</strong>: the built-in <code>length</code> table is grouped by root and decoded zero-copy (<code>SetupGlobals</code> -10.30%, 9 of 10 runs, size -4KB, allocations unchanged); X11 present pixel copying is re-packed on 32-bit words with buffer reuse (4K full frame <strong>-52.03%</strong>, 8 of 8 runs, first frame -2.75%). (4) <strong>Correctness</strong>: the <code>JSON.parse</code> reviver path now splits on <code>IsArray</code>, revoked-proxy residuals are closed (<code>IsConcatSpreadable</code> read through the <code>get</code> trap, same root on the <code>JSON.stringify</code> side), Proxy trap/revoked validation is complete (nested forwarding, invariants, <code>receiver</code> semantics) and <code>Temporal</code> argument/options validation gaps are closed. built-ins <strong>82.2% to 82.4%</strong>, language <strong>87.0%</strong>, overall <strong>84.6% to 84.7%</strong>, no regressions. (5) <strong>Measurement discipline</strong>: the per-opcode cost table reports for the first time (<code>fib28</code> 12.86M instructions / 7.9ns per instruction); <code>buildinfo</code> separates benchmark artefacts from source changes so a benchmark run no longer dirties the next build; the test262 cluster script gained a <code>--by-error</code> dimension; the built-in <code>length</code> table completeness gate became a named CI step. A "closure-level this memo" optimisation was <strong>refuted</strong> by A/B after four iterations and archived together with its no-cache control group. (6) <strong>GPU</strong>: the resize-reconfigure and dirty-region <code>ShowRegions</code> paths both gained real-window present verification. <code>gox create</code> templates still write <code>@goxjs/goxjs: latest</code></p>
+</div>
+
 
 <div class="rel-entry" id="v0-28-0">
 <h2>0.28.0</h2>
