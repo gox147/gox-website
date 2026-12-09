@@ -6,9 +6,9 @@ description: Gox 全部版本的发版记录 —— 一版一卡，按时间倒�
 # 更新日志
 
 <div class="docs-version-banner" role="note">
-  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.28.0</b>。</span>
+  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.29.0</b>。</span>
   <a href="https://github.com/14752222/Gox/releases/latest">看最新发布</a>
-  <a href="../release/#rel-highlights">看 0.28.0 改了什么</a>
+  <a href="../release/#rel-highlights">看 0.29.0 改了什么</a>
 </div>
 
 Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是版本号、发版日期和标签，正文第一行是一句话摘要，
@@ -25,6 +25,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 ## 版本索引
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-29-0">v0.29.0</a><span>2026-12-09</span></li>
   <li><a href="./changelog#v0-28-0">v0.28.0</a><span>2026-11-20</span></li>
   <li><a href="./changelog#v0-27-0">v0.27.0</a><span>2026-11-19</span></li>
   <li><a href="./changelog#v0-26-0">v0.26.0</a><span>2026-11-18</span></li>
@@ -58,6 +59,24 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 </ul>
 
 ## 全部版本
+
+<div class="rel-entry" id="v0-29-0">
+<h2>v0.29.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-09</span><span class="rel-tag">新能力</span><span class="rel-tag">性能</span><span class="rel-tag">test262</span><span class="rel-tag">工程化</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/v0.29.0">Release</a></div>
+<p class="rel-summary">被控端 + 串流控制面并入主线 + 建窗往返 4→3→2 + x11 上屏 −52% —— 自 v0.28.0 起 <code>main</code> 累计 <strong>24 个提交</strong></p>
+<ul class="rel-points">
+<li>① <strong>新能力</strong>：<code>gx/agent</code> 被控端（截屏 / 键鼠注入 / H.264·H.265 硬编优先，Linux X11+XTEST、Windows syscall，其余平台诚实降级）与 <code>gx/sunshine</code> 串流控制面（配对 PIN、客户端管理、游戏库、竞技配置下发与重启、Moonlight 启动命令）并入主线</li>
+<li>配套文档：<code>docs/agent-guide.md</code>、<code>docs/4k60-competitive-streaming-roadmap.md</code>（三条路线取舍与延迟预算）、<code>docs/sunshine-hybrid-deploy.md</code>（Gox 控制面 + Sunshine 数据面 + Moonlight 客户端）</li>
+<li>控制面用 mock TLS 服务验证；真机 4K60 数据面需要 GPU 主机，<strong>本轮未实测</strong>（沙箱 Xvfb 无 GPU）</li>
+<li>② <strong>首帧启动</strong>：建窗两次 <code>InternAtom</code> 流水化（同步往返 <strong>4→3</strong>，建窗段 −40.6%，12/15 轮）、键盘映射惰性化（<strong>3→2</strong>，建窗段 −9.5%，10/15 轮）</li>
+<li>③ <strong>运转期 / 上屏</strong>：内建 <code>length</code> 按根分组 + 零拷贝解码（<code>SetupGlobals</code> −10.30%，9/10 轮，体积 −4KB、分配零变化）；x11 上屏像素按 32 位字重排 + 复用缓冲（4K 全帧 <strong>−52.03%</strong>，8/8 轮，首帧 −2.75%）</li>
+<li>④ <strong>正确性</strong>：<code>JSON.parse</code> reviver 路径按 <code>IsArray</code> 分流（<code>InternalizeJSONProperty</code>）、revoked proxy 残差收口（<code>IsConcatSpreadable</code> 经 get trap、<code>JSON.stringify</code> 同源问题）、Proxy trap/revoked 校验补全（嵌套转发、不变量、receiver）、<code>Temporal</code> 参数与 options 校验缺口。built-ins <strong>82.2% → 82.4%</strong>、language <strong>87.0%</strong>、全量 <strong>84.6% → 84.7%</strong>，零退潮</li>
+<li>⑤ <strong>测量纪律</strong>：逐 opcode 成本表首次出数（<code>fib28</code> 12.86M 指令 / 7.9ns 每指令）；<code>buildinfo</code> 把跑批产物与源码改动分开（跑一次基准不再让下一次构建变脏）；test262 聚类脚本加 <code>--by-error</code> 错误签名维度；内建 <code>length</code> 表完整性闸门登记为 CI 命名步骤</li>
+<li>「闭包级 this memo」经四轮迭代被 A/B <strong>否掉</strong>，连同「不做缓存」的对照组一起留痕</li>
+<li>⑥ <strong>GPU</strong>：resize 重配（运行期 <code>Unconfigure</code>/<code>Configure</code> 分支 + <code>ensureTargets</code> 按新尺寸重建）与脏区 <code>ShowRegions</code> 两条路径补真窗口上屏验证。<code>gox create</code> 模板仍写 <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
+
 
 <div class="rel-entry" id="v0-28-0">
 <h2>v0.28.0</h2>
