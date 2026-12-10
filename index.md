@@ -19,7 +19,7 @@ hero:
       link: /api/
     - theme: alt
       text: GitHub 源码
-      link: https://github.com/14752222/Gox
+      link: https://github.com/gox147/Gox
   image:
     src: /logo-animated.svg
     alt: Gox —— 用 Go 从零实现的 JavaScript 运行时

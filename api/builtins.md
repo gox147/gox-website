@@ -136,7 +136,7 @@ let due = Temporal.Duration.from({ hours: 2, minutes: 30 });
 console.log(due.total({ unit: "minutes" }));          // 150
 ```
 
-完整方法集见[运行时实现教程](https://github.com/14752222/Gox/blob/main/docs/js-runtime-api-tutorial.md)。
+完整方法集见[运行时实现教程](https://github.com/gox147/Gox/blob/main/docs/js-runtime-api-tutorial.md)。
 
 ## 全局函数与常量 {#globals}
 

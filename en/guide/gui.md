@@ -149,7 +149,7 @@ render(
 );
 ```
 
-Out of the box you get `Alt+←` / `Alt+→` back/forward, a `*` fallback route, `keepAlive: true` on route records to preserve page state, and automatic two-column layout on half-folded screens. Desktop apps have **no URLs and no history mode** — "history" is just an in-memory stack. For the full manual see the repo's [docs/gui-router.md](https://github.com/14752222/Gox/blob/main/docs/gui-router.md); for small tools with three pages or fewer and no need for guards or a history stack, the "one signal + a page table" pattern in the [patterns manual](https://github.com/14752222/Gox/blob/main/docs/gui-patterns.md) is simpler.
+Out of the box you get `Alt+←` / `Alt+→` back/forward, a `*` fallback route, `keepAlive: true` on route records to preserve page state, and automatic two-column layout on half-folded screens. Desktop apps have **no URLs and no history mode** — "history" is just an in-memory stack. For the full manual see the repo's [docs/gui-router.md](https://github.com/gox147/Gox/blob/main/docs/gui-router.md); for small tools with three pages or fewer and no need for guards or a history stack, the "one signal + a page table" pattern in the [patterns manual](https://github.com/gox147/Gox/blob/main/docs/gui-patterns.md) is simpler.
 
 ## Screens and fold posture: gx/screen
 
@@ -263,4 +263,4 @@ Only three things differ from the desktop, and all of them are **reactive consum
 
 For foldables, add one more: `import { hasFold, useReservedRegions, layoutMode } from "gx/viewport"`. When half-folded (book mode) `RouterView` switches to two columns automatically (the left column shows the previous history entry), and nothing is drawn on the crease band. Note that `hasFold()` / `layoutMode()` are **plain reads (no subscription)** whereas the subscribing family is `useReservedRegions()` / `useLayoutMode()` / `useInsets()` — putting a plain read inside a ternary **short-circuits** the subscribing call, leaving that effect with zero dependencies that never re-runs again, **with no warning at all**. The fix is to **take a subscribing read unconditionally first, then branch**.
 
-For the mobile interaction spec (48dp touch targets, press states, bottom-anchored overlays at the compact breakpoint, keeping a focused input visible, etc.) see [docs/mobile-adaptation.md](https://github.com/14752222/Gox/blob/main/docs/mobile-adaptation.md); for shell build details, the JNI / NAPI contracts, and first-frame checklists see [app/NATIVE-HOST.md](https://github.com/14752222/Gox/blob/main/app/NATIVE-HOST.md).
+For the mobile interaction spec (48dp touch targets, press states, bottom-anchored overlays at the compact breakpoint, keeping a focused input visible, etc.) see [docs/mobile-adaptation.md](https://github.com/gox147/Gox/blob/main/docs/mobile-adaptation.md); for shell build details, the JNI / NAPI contracts, and first-frame checklists see [app/NATIVE-HOST.md](https://github.com/gox147/Gox/blob/main/app/NATIVE-HOST.md).

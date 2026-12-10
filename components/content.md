@@ -83,7 +83,7 @@ description: Gox GUI 内容展示与反馈组件：text 文本块（wrap 折行�
 
 - **先问再选路**: `canIUse("video")` 照实回答本后端能不能内联播放。为 `false` 时,跳到系统播放器([`gx/media`](/components/modules) 的 `preview()`)通常比自造播放器更合适。
 - **桌面现状分叉**: Linux(X11)**默认构建带 softmedia** ⇒ GIF / MJPEG **真的能播**(示例 `testdata/media_demo.js`,必须从仓库根运行);Windows(win32)与 macOS(cocoa)两块后端**没有**平台视频层 ⇒ 那里它就是个封面框:脚本收到一次 `onError({code:"unsupported"})`,stderr 打印一次告警,`canIUse("video")` 为 `false`。
-- **格式边界**: h264 / hevc / vp9 / av1 与 `.mp4` 容器一概不解 —— 越界即一次 `onError({code:"unsupported"})`,那是平台媒体层的活。边界与取舍见仓库 [docs/media-decision.md](https://github.com/14752222/Gox/blob/main/docs/media-decision.md);后端要接这块能力要做什么见 [docs/video-decision.md](https://github.com/14752222/Gox/blob/main/docs/video-decision.md)。
+- **格式边界**: h264 / hevc / vp9 / av1 与 `.mp4` 容器一概不解 —— 越界即一次 `onError({code:"unsupported"})`,那是平台媒体层的活。边界与取舍见仓库 [docs/media-decision.md](https://github.com/gox147/Gox/blob/main/docs/media-decision.md);后端要接这块能力要做什么见 [docs/video-decision.md](https://github.com/gox147/Gox/blob/main/docs/video-decision.md)。
 
 ### `<audio>` {#audio}
 
@@ -135,7 +135,7 @@ setInterval(() => setStep(s => (s >= 10 ? 0 : s + 1)), 400);
 
 `alert` / `tag` / `badge` / `avatar` / `empty` / `icon` / `spinner` / `skeleton` / `pagination` 一组,
 覆盖"提示、量化、空态、加载、分页"这些每个应用都会用到的槽位。一屏示例见
-[`testdata/feedback_demo.js`](https://github.com/14752222/Gox/blob/main/testdata/feedback_demo.js)。
+[`testdata/feedback_demo.js`](https://github.com/gox147/Gox/blob/main/testdata/feedback_demo.js)。
 
 ### `<alert>` {#alert}
 

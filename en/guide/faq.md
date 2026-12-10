@@ -39,4 +39,4 @@ go run ./packager -h   # packager usage
 
 For the common "text looks wrong / renders weird" issues, first align versions with `gox version` before investigating: 0.4.1 fixed a glyph-cache aliasing bug (an entire screen of identical glyphs after repaint), 0.4.2 fixed `<text>` content being drawn twice (ghosting), and 0.4.3 fixed `font` not being inherited. Whenever you see such symptoms, upgrade to the latest version first, then reproduce.
 
-To add standard library APIs or dig into the callback bridge and memory management, read the [JavaScript Runtime API implementation tutorial](https://github.com/14752222/Gox/blob/main/docs/js-runtime-api-tutorial.md).
+To add standard library APIs or dig into the callback bridge and memory management, read the [JavaScript Runtime API implementation tutorial](https://github.com/gox147/Gox/blob/main/docs/js-runtime-api-tutorial.md).

@@ -10,7 +10,7 @@
 // 发版流程：发布新文档时把 current 改为新版本，并把旧 current 挪进 archived
 // （同时更新 config.mts 的 softwareVersion 与首页版本历史表，CI 有一致性检查）。
 
-const REPO = 'https://github.com/14752222/Gox'
+const REPO = 'https://github.com/gox147/Gox'
 
 export interface VersionEntry {
   /** 版本号，如 '0.14.1'（不带 v 前缀） */

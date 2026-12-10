@@ -149,7 +149,7 @@ render(
 );
 ```
 
-开箱就有 `Alt+←` / `Alt+→` 后退前进、`*` 兜底、 路由记录 `keepAlive: true` 保页面状态,以及半折屏下自动双栏。 桌面应用**没有 URL,也没有 history 模式** —— "历史"是内存里的一个栈。 完整手册见仓库 [docs/gui-router.md](https://github.com/14752222/Gox/blob/main/docs/gui-router.md); 三页以内、不要守卫与历史栈的小工具,用[模式手册](https://github.com/14752222/Gox/blob/main/docs/gui-patterns.md)里 "一个 signal + 页面表"的写法更省事。
+开箱就有 `Alt+←` / `Alt+→` 后退前进、`*` 兜底、 路由记录 `keepAlive: true` 保页面状态,以及半折屏下自动双栏。 桌面应用**没有 URL,也没有 history 模式** —— "历史"是内存里的一个栈。 完整手册见仓库 [docs/gui-router.md](https://github.com/gox147/Gox/blob/main/docs/gui-router.md); 三页以内、不要守卫与历史栈的小工具,用[模式手册](https://github.com/gox147/Gox/blob/main/docs/gui-patterns.md)里 "一个 signal + 页面表"的写法更省事。
 
 ## 屏幕与折叠姿态:gx/screen
 
@@ -263,4 +263,4 @@ node "$DEVECO_HOME/tools/hvigor/bin/hvigorw.js" --mode module \
 
 折叠屏再补一条:`import { hasFold, useReservedRegions, layoutMode } from "gx/viewport"`。半折(book 模式)时 `RouterView` 会自动变双栏(左栏放历史的上一条),折痕带上不落任何内容。注意 `hasFold()` / `layoutMode()` 是**纯读数(不订阅)**,订阅型读数是 `useReservedRegions()` / `useLayoutMode()` / `useInsets()` 那一族 —— 把纯读数写进三元条件**短路掉**订阅调用,会让那个 effect 一个依赖都没有、之后永不重跑,**且没有任何警告**;正解是**先无条件取一次订阅型读数再分支**。
 
-移动端交互规范(触控目标 48dp、按压态、compact 断点弹层底部贴边、输入框获焦保持可见等)见仓库 [docs/mobile-adaptation.md](https://github.com/14752222/Gox/blob/main/docs/mobile-adaptation.md);壳工程的构建细节、JNI / NAPI 契约与首帧自检清单见 [app/NATIVE-HOST.md](https://github.com/14752222/Gox/blob/main/app/NATIVE-HOST.md)。
+移动端交互规范(触控目标 48dp、按压态、compact 断点弹层底部贴边、输入框获焦保持可见等)见仓库 [docs/mobile-adaptation.md](https://github.com/gox147/Gox/blob/main/docs/mobile-adaptation.md);壳工程的构建细节、JNI / NAPI 契约与首帧自检清单见 [app/NATIVE-HOST.md](https://github.com/gox147/Gox/blob/main/app/NATIVE-HOST.md)。

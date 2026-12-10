@@ -8,7 +8,7 @@ description: "Gox GUI form controls: button, checkbox/radio/switch, input, texta
 All of these are controlled components: display follows props only, and interaction only dispatches callbacks (see [convention ③ in Section 0](/en/components/)). The one exception is [`<upload>`](#upload): the result of picking files (paths handed out by the OS) cannot be constructed by the script, so it is **controlled/uncontrolled dual-mode**.
 
 ::: tip The Screenshots Are Rendered, Not Drawn
-The screenshot at the top of each section is produced by offscreen-rasterizing [`testdata/shots/<component>.js`](https://github.com/14752222/Gox/tree/main/testdata/shots) (popup components are captured in their open state) — it is exactly what the render layer paints. The repository carries the macOS set; Windows / Linux sets come from the [CI matrix](https://github.com/14752222/Gox/blob/main/.github/workflows/desktop-shots.yml) as artifacts — fonts come from each platform's system fonts, so the three platforms are *supposed* to differ. Regenerate locally with `GOX_SHOTS_OUT=<dir> go test ./gfx/ -run TestGalleryShotScripts`.
+The screenshot at the top of each section is produced by offscreen-rasterizing [`testdata/shots/<component>.js`](https://github.com/gox147/Gox/tree/main/testdata/shots) (popup components are captured in their open state) — it is exactly what the render layer paints. The repository carries the macOS set; Windows / Linux sets come from the [CI matrix](https://github.com/gox147/Gox/blob/main/.github/workflows/desktop-shots.yml) as artifacts — fonts come from each platform's system fonts, so the three platforms are *supposed* to differ. Regenerate locally with `GOX_SHOTS_OUT=<dir> go test ./gfx/ -run TestGalleryShotScripts`.
 :::
 
 ### `<button>` {#button}

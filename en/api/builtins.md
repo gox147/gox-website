@@ -136,7 +136,7 @@ let due = Temporal.Duration.from({ hours: 2, minutes: 30 });
 console.log(due.total({ unit: "minutes" }));          // 150
 ```
 
-For the complete method set, see the [runtime implementation tutorial](https://github.com/14752222/Gox/blob/main/docs/js-runtime-api-tutorial.md).
+For the complete method set, see the [runtime implementation tutorial](https://github.com/gox147/Gox/blob/main/docs/js-runtime-api-tutorial.md).
 
 ## Global Functions and Constants {#globals}
 

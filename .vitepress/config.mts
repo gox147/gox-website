@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 const BASE = '/Gox/'
 const SITE = 'https://gox147.github.io'
 const ORIGIN = SITE + BASE
-const REPO = 'https://github.com/14752222/Gox'
+const REPO = 'https://github.com/gox147/Gox'
 const SITE_REPO = 'https://github.com/14752222/gox-website'
 
 // 结构化数据：SoftwareApplication + WebSite（中文首页注入；英文首页文案不同，不注入避免语义混搭）
@@ -81,7 +81,7 @@ const sidebarReleaseZh = {
       items: [
         { text: '最新发版', link: '/release/' },
         { text: '更新日志', link: '/release/changelog' },
-        { text: 'GitHub Releases', link: 'https://github.com/14752222/Gox/releases' },
+        { text: 'GitHub Releases', link: 'https://github.com/gox147/Gox/releases' },
       ],
     },
   ],
@@ -150,7 +150,7 @@ const sidebarReleaseEn = {
       items: [
         { text: 'Latest Release', link: '/en/release/' },
         { text: 'Changelog', link: '/en/release/changelog' },
-        { text: 'GitHub Releases', link: 'https://github.com/14752222/Gox/releases' },
+        { text: 'GitHub Releases', link: 'https://github.com/gox147/Gox/releases' },
       ],
     },
   ],

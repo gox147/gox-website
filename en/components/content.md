@@ -83,7 +83,7 @@ Events: `onReady` / `onPlay` / `onPause` / `onEnded` / `onTimeUpdate({currentTim
 
 - **Ask before choosing a path**: `canIUse("video")` answers truthfully whether this backend can play inline. When it is `false`, jumping to the system player ([`gx/media`](/en/components/modules) `preview()`) is usually a better fit than hand-rolling a player.
 - **Desktop status now diverges**: Linux (X11) **ships with softmedia in the default build** ⇒ GIF / MJPEG **really play** (demo: `testdata/media_demo.js`, run it from the repo root); the Windows (win32) and macOS (cocoa) backends **have no platform video layer** ⇒ there it stays a poster box: one `onError({code:"unsupported"})`, one stderr warning, `canIUse("video")` is `false`.
-- **Format boundary**: h264 / hevc / vp9 / av1 and `.mp4` containers are never decoded — out-of-scope sources get one `onError({code:"unsupported"})`; that is the platform media layer's job. Scope and trade-offs: [docs/media-decision.md](https://github.com/14752222/Gox/blob/main/docs/media-decision.md); what a backend must implement: [docs/video-decision.md](https://github.com/14752222/Gox/blob/main/docs/video-decision.md).
+- **Format boundary**: h264 / hevc / vp9 / av1 and `.mp4` containers are never decoded — out-of-scope sources get one `onError({code:"unsupported"})`; that is the platform media layer's job. Scope and trade-offs: [docs/media-decision.md](https://github.com/gox147/Gox/blob/main/docs/media-decision.md); what a backend must implement: [docs/video-decision.md](https://github.com/gox147/Gox/blob/main/docs/video-decision.md).
 
 ### `<audio>` {#audio}
 
@@ -135,7 +135,7 @@ setInterval(() => setStep(s => (s >= 10 ? 0 : s + 1)), 400);
 
 A set of `alert` / `tag` / `badge` / `avatar` / `empty` / `icon` / `spinner` / `skeleton` /
 `pagination` covering the slots every app needs: hints, quantities, empty states, loading, paging.
-See [`testdata/feedback_demo.js`](https://github.com/14752222/Gox/blob/main/testdata/feedback_demo.js) for a one-screen demo.
+See [`testdata/feedback_demo.js`](https://github.com/gox147/Gox/blob/main/testdata/feedback_demo.js) for a one-screen demo.
 
 ### `<alert>` {#alert}
 

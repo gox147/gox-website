@@ -19,7 +19,7 @@ hero:
       link: /en/api/
     - theme: alt
       text: GitHub Source
-      link: https://github.com/14752222/Gox
+      link: https://github.com/gox147/Gox
   image:
     src: /logo-animated.svg
     alt: Gox — a JavaScript runtime built from scratch in Go

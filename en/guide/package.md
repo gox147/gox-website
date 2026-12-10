@@ -26,4 +26,4 @@ go run ./packager app.js --gui --target linux/amd64    # pure-Go cross-compilati
 The entire runtime is pure Go (no cgo), so `--target linux/amd64` builds fine even on Windows — no cross toolchain for the target is needed.
 :::
 
-For platform-specific distribution notes (Windows icons and signing, Linux packaging formats, the macOS .app bundle), see [docs/desktop-distribution.md](https://github.com/14752222/Gox/blob/main/docs/desktop-distribution.md).
+For platform-specific distribution notes (Windows icons and signing, Linux packaging formats, the macOS .app bundle), see [docs/desktop-distribution.md](https://github.com/gox147/Gox/blob/main/docs/desktop-distribution.md).

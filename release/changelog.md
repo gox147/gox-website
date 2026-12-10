@@ -7,7 +7,7 @@ description: Gox 全部版本的发版记录 —— 一版一卡，按时间倒�
 
 <div class="docs-version-banner" role="note">
   <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.30.0</b>。</span>
-  <a href="https://github.com/14752222/Gox/releases/latest">看最新发布</a>
+  <a href="https://github.com/gox147/Gox/releases/latest">看最新发布</a>
   <a href="../release/#rel-highlights">看 0.30.0 改了什么</a>
 </div>
 
@@ -77,7 +77,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-29-0">
 <h2>v0.29.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-12-09</span><span class="rel-tag">新能力</span><span class="rel-tag">性能</span><span class="rel-tag">test262</span><span class="rel-tag">工程化</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/v0.29.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-12-09</span><span class="rel-tag">新能力</span><span class="rel-tag">性能</span><span class="rel-tag">test262</span><span class="rel-tag">工程化</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.29.0">Release</a></div>
 <p class="rel-summary">被控端 + 串流控制面并入主线 + 建窗往返 4→3→2 + x11 上屏 −52% —— 自 v0.28.0 起 <code>main</code> 累计 <strong>24 个提交</strong></p>
 <ul class="rel-points">
 <li>① <strong>新能力</strong>：<code>gx/agent</code> 被控端（截屏 / 键鼠注入 / H.264·H.265 硬编优先，Linux X11+XTEST、Windows syscall，其余平台诚实降级）与 <code>gx/sunshine</code> 串流控制面（配对 PIN、客户端管理、游戏库、竞技配置下发与重启、Moonlight 启动命令）并入主线</li>
@@ -95,7 +95,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-28-0">
 <h2>v0.28.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-20</span><span class="rel-tag">test262</span><span class="rel-tag">性能</span><span class="rel-tag">工程化</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.28.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-20</span><span class="rel-tag">test262</span><span class="rel-tag">性能</span><span class="rel-tag">工程化</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.28.0">Release</a></div>
 <p class="rel-summary">test262 Promise 交错重写 + 首帧启动链路收口 + 性能 A/B 契约闸门 —— 自 v0.27.0 起 <code>main</code> 累计 <strong>23 个提交</strong></p>
 <ul class="rel-points">
 <li>① <strong>test262 合规</strong>：built-ins <strong>81.7% → 82.2%</strong>（+128 例）、language <strong>87.0%</strong>、全量 <strong>84.3% → 84.6%</strong>，<strong>全程零退潮</strong></li>
@@ -115,7 +115,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-27-0">
 <h2>v0.27.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-19</span><span class="rel-tag">test262</span><span class="rel-tag">性能</span><span class="rel-tag">GPU</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.27.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-19</span><span class="rel-tag">test262</span><span class="rel-tag">性能</span><span class="rel-tag">GPU</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.27.0">Release</a></div>
 <p class="rel-summary">test262 内建族连打 + 冷启动字体链路四连优化 + GPU 三平台句柄就位 —— 自 v0.26.0 起 <code>main</code> 累计 <strong>32 个提交</strong></p>
 <ul class="rel-points">
 <li>① <strong>test262 合规</strong>：built-ins <strong>78.6% → 81.7%</strong>、language <strong>87.0%</strong>、全量 <strong>82.8% → 84.3%</strong>，五个批次连续 +48/+92/+32/+95/+55 例且<strong>全程零退潮</strong></li>
@@ -140,7 +140,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-26-0">
 <h2>v0.26.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-18</span><span class="rel-tag">test262</span><span class="rel-tag">性能</span><span class="rel-tag">GPU</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.26.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-18</span><span class="rel-tag">test262</span><span class="rel-tag">性能</span><span class="rel-tag">GPU</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.26.0">Release</a></div>
 <p class="rel-summary">test262 T1–T5 根因单连打 + 冷启动/性能第三批 + GPU 上屏链路打通 —— 自 v0.25.0 起 <code>main</code> 累计 <strong>30 个提交</strong></p>
 <ul class="rel-points">
 <li>① <strong>test262 合规</strong>：依次收掉 T1（全局内建注册补齐 <code>EvalError</code> / <code>encodeURI</code> 家族）、T2（正则编译失败引入 regexp2 降级引擎</li>
@@ -159,7 +159,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-25-0">
 <h2>v0.25.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-16</span><span class="rel-tag">工程化</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.25.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-16</span><span class="rel-tag">工程化</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.25.0">Release</a></div>
 <p class="rel-summary">节奏性发版（版本号推进）+ CI 闸门缺陷修复 —— 本版进入 <code>main</code> 的是两笔与 <code>gpu-present</code> 流水线相关的改动：<code>f6c64d3</code> 给 <code>gpu-present.yml</code> 的 <code>hardware</code>（硬件可信口径）作业补上 skip 守卫 <code>if: vars.GPU_HARDWARE_RUNNER == 'true'</code>，此前只靠 <code>runs-on: [self-hosted, gpu-hardware]</code> 的标签守卫，仓库里没有这类 runner 时作业会一直停在 <code>queued</code> 直到 30 分钟 timeout 报红（2026-11-15 首跑实测踩中），现在改由仓库变量显式开启、默认直接 skip；<code>99cce03</code> 在 <code>docs/gpu-track-audit.md</code> 补记 11-15 复跑核销 —— 三轨输出与 11-08 基线逐项一致（<code>nogpu=none</code> / <code>wgpu=software</code> 兜底口径 / <code>cgo=none</code>），<code>go test ./gfx/gpu</code> 与 <code>go test -tags gpu ./gfx/gpu</code> 双绿，<code>--xcompile</code> 矩阵 windows/amd64、linux/arm64 ok，darwin/arm64 的 fakecgo 符号冲突与 js/wasm 构建约束排除维持既有结论</p>
 <ul class="rel-points">
 <li>引擎与运行时代码零变更，本版二进制与 <code>0.24.0</code> 除 <code>gox version</code> 打印的版本串外完全一致</li>
@@ -170,7 +170,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-24-0">
 <h2>v0.24.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-15</span><span class="rel-tag">工程化</span><span class="rel-tag">性能</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.24.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-15</span><span class="rel-tag">工程化</span><span class="rel-tag">性能</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.24.0">Release</a></div>
 <p class="rel-summary">节奏性发版（版本号推进）+ 性能对外口径定稿 —— 本版进入 <code>main</code> 的唯一变更是 <code>8656d39</code>（[T3-7] 对外口径落地）：<code>docs/performance.md</code> 新增 11-14 本机 + CI 双跑存档（<code>bench-20261114-122312</code> / <code>122404</code> / <code>perf-stress-20261114-122532</code>），「解释器性能达 goja 同级」这条验收项<strong>首次翻绿</strong> —— <code>fib28</code> 纯计算口径 gox/goja = <strong>1.22×</strong>（247 / 203 ms，CI runner），首次落进 §3.1 的 ×1.25 阈值（历史轨迹 2.39× → 1.7× → 1.32× → 1.22×）；<code>README.md</code> / <code>README.en.md</code> 的性能表由 10-28 旧基线整体换成 11-14 CI 四栈快照，结论改为「纯计算达 goja 同级」，bun / node 对比数字一律附「纯解释器 vs JIT」免责段；对 node 的 3× 红线（CI 原值口径 247/36 ≈ <strong>6.9×</strong>）<strong>仍未达标</strong>，文档里如实注明启动噪声主导、红线口径待重议，不粉饰</p>
 <ul class="rel-points">
 <li>引擎二进制与 <code>0.23.0</code> 除 <code>gox version</code> 打印的版本串外无差异</li>
@@ -181,7 +181,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-23-0">
 <h2>v0.23.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-13</span><span class="rel-tag">发版节奏</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.23.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-13</span><span class="rel-tag">发版节奏</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.23.0">Release</a></div>
 <p class="rel-summary">节奏性发版（版本号推进）—— <code>0.22.0</code> 之后 <code>main</code> 上没有新的功能或修复提交，本版二进制与 <code>0.22.0</code> 除 <code>gox version</code> 打印的版本串外完全一致；npm 主包与四个移动端子包同号推进到 <code>0.23.0</code>，<code>gox create</code> 模板的 <code>@goxjs/goxjs</code> 依赖仍为 <code>latest</code></p>
 <ul class="rel-points">
 <li>11-13 夜批的 test262 C-4 批次（<code>String.prototype</code> 协议派发 + 参数 abrupt 传播）提交在 <code>nightly/c4-20261113</code> 分支，尚未过闸合入 <code>main</code>，因此不在本版内容内（仅版本号推进）</li>
@@ -191,7 +191,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-22-0">
 <h2>v0.22.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-12</span><span class="rel-tag">性能</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.22.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-12</span><span class="rel-tag">性能</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.22.0">Release</a></div>
 <p class="rel-summary">虚拟机热点优化第三批（T3-4）—— 三笔改动都压在实测热路径上：① <code>globalThis</code> 的 memo 失效判据由「全局环境整体 version」改为<strong>按名字失效</strong>（<code>Environment</code> 新增 <code>globalThisVer</code> 专用计数器，只在 <code>name=="globalThis"</code> 的绑定写路径自增，<code>CopyTo</code> 等无名字路径无条件自增兜底；VM 侧比对 <code>GlobalThisVer</code> + <code>globals</code> 指针防跨环境串值），顶层循环里的 <code>t = add(t, i)</code> 全局赋值不再每轮打穿缓存、重做 <code>Get("globalThis")</code> 字符串查表；② <code>Stack.Pop</code> 去掉逐次接口槽 <code>nil</code> 清写 —— GC 只扫 <code>[0, len)</code>，弹栈留下的悬挂引用本不可见，真正要清的帧边界 <code>Truncate</code> / <code>unwindFramesTo</code> 一直是逐槽清零，此前每次 Pop 的 <code>nil</code> 写入都在白付写屏障（剖面上 Pop 合计约占 CPU 14%）；③ <code>addValues</code> / <code>binaryArithmetic</code> / <code>relationalCompare</code> 三个入口加「数字对数字」专用快路径，直接 double 运算，跳过 String×2 / Array / BigInt×2 的类型断言链与 <code>isTemporalValue</code> 的两次接口动态分派（<code>toNumber(*Number)</code> 即取值，语义逐位一致）</p>
 <ul class="rel-points">
 <li>本机 A/B（EPYC 9K65，runs=11 取中位，相对本批起点）<code>fib28</code> <strong>309.5ms → 280.1ms（-9.5%）</strong>、纯递归 <code>200×fib24</code> <strong>6505ms → 5718ms（-12.1%）</strong></li>
@@ -203,7 +203,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-21-0">
 <h2>v0.21.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-11</span><span class="rel-tag">test262</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.21.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-11</span><span class="rel-tag">test262</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.21.0">Release</a></div>
 <p class="rel-summary">test262 C-4 批次清扫 —— 三条根因各带一批：① 编译器 <code>obj.m(...args)</code> / <code>obj[k](...args)</code> 带 spread 的成员调用此前落入通用裸调用路径、接收者丢失成 <code>undefined</code>，两个成员调用分支改走 <code>OP_CALL_METHOD_SPREAD</code>（arguments-object 族 +9、Temporal subclassing-ignored 族 +25，本批最大单根因）；② 解析器把 <code>1E+309</code> 这类超范围浮点字面量误判为语法错误（<code>ParseFloat</code> 的 <code>ErrRange</code> 被当成 parse error），改为按规范取 <code>±Infinity</code>（indexOf / lastIndexOf 整数极限族）；③ <code>stdlib/array</code>：<code>toSpliced</code> 在参数少于 2 个时 <code>args[2:]</code> 越界 panic（crash 级 4 例）、<code>copyWithin</code> 空数组早退跳过 <code>ToInteger</code> 且拷贝循环不查 get/set/delete 的 abrupt completion、<code>keys</code>/<code>values</code>/<code>entries</code> 补 <code>CreateArrayIterator</code> 泛型路径（任意对象含 resizable TypedArray 可作接收者、每次 <code>next</code> 动态读 length）</p>
 <ul class="rel-points">
 <li>A/B（同一 test262 快照，128 分片 × 32 并发）：language <strong>86.3125% → 86.3545%</strong>（20570→20580，+10）、built-ins <strong>75.3992% → 75.6590%</strong>（17991→18053，+62）、全量 <strong>80.8525% → 81.0035%</strong>（38561→38633，+72），三项逐用例 diff <strong>零退潮</strong></li>
@@ -213,7 +213,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-20-0">
 <h2>v0.20.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-10</span><span class="rel-tag">性能</span><span class="rel-tag">test262</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.20.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-10</span><span class="rel-tag">性能</span><span class="rel-tag">test262</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.20.0">Release</a></div>
 <p class="rel-summary">全局变量访问提速（T3-4 第二批）—— 两笔虚拟机优化叠加：① <code>globalThis</code> 版本化缓存，消除 sloppy 模式下每次裸调用的 <code>Environment.Get("globalThis")</code> 字符串查表（pprof 显示该路径曾占 CPU ~14%）；② 全局内联缓存（IC）写后直通，<code>STORE_GLOBAL</code> 赋值不再整体打穿后续同名读，<code>t = add(t, i)</code> 这类顶层热循环免于每轮重填缓存</p>
 <ul class="rel-points">
 <li><code>fib28</code> 本机 A/B 中位 <strong>176ms → 155ms（-12.0%）</strong>，与 goja 比值 1.38× → 1.21×（纯解释器口径，最终以 CI runner 复测为准）。同时 test262 长尾归因收口：<code>--top 500 --depth 3</code> 聚出 438 簇、失败 5869 条，失败面由「大簇主导」转为「扁平长尾」（Top1 1708 条 / 11.15% → 256 条 / 4.36%），语义偏差 4372 条（74.5%）+ 功能零实现 1483 条（25.3%）</li>
@@ -225,7 +225,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-19-0">
 <h2>v0.19.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-08</span><span class="rel-tag">性能</span><span class="rel-tag">折叠屏</span><span class="rel-tag">GPU</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.19.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-08</span><span class="rel-tag">性能</span><span class="rel-tag">折叠屏</span><span class="rel-tag">GPU</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.19.0">Release</a></div>
 <p class="rel-summary">冷启动第一批 globals 惰性化 —— <code>Temporal</code>（~12%）与 TypedArray 家族（~11%）两棵几乎总不被最小脚本触碰的对象树改为按需物化：<code>Binding</code> 新增 lazy 字段与 <code>DeclareLazy</code>/<code>materialize</code>，名字立即声明占位（<code>BindingNames</code>/<code>typeof</code>/<code>hasOwnProperty</code> 可见性与立即声明逐位一致），首次 <code>Get</code> 才调工厂；五条写反射路径先物化，描述符语义不变；TypedArray 家族多名字共享工厂、物化时补齐 <code>length</code>/原型链/<code>@@species</code></p>
 <ul class="rel-points">
 <li>A/B（250×2 交错）：<code>startup_idle</code> 中位 <strong>-10.4%</strong>、min -12.6%、RSS -4.3%，早期探针 <code>3000×EvalFileVM</code> 累计 2.31s → 1.16s，fib28 / timers10k 噪声内无回归，test262 language 86.3125% 与基线逐位一致。折叠屏：<code>apps/foldable-demo</code> 收口为「一个窗口 + 形态栏 + 四个 Tab」，S1 由场景自身宽度信号驱动真重排、S2 折痕标尺 A/B（<code>avoidReserved="all"</code>）、S3 <code>isTabletop(posture, hinge)</code> 组合判据、S4 <code>screens()</code>/<code>screenOf()</code>/<code>bounds().displayId</code> 多屏示意，并生成 10 帧 30000ms 演示 GIF</li>
@@ -238,7 +238,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-18-0">
 <h2>v0.18.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-06</span><span class="rel-tag">test262</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.18.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-06</span><span class="rel-tag">test262</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.18.0">Release</a></div>
 <p class="rel-summary">test262 C-3「crash 超时挂死」清扫完成 —— 一条根因带动一批：数组索引按规范判据（0…2^32-2 规范整数）分流，越界落普通属性、超密实上限如实抛 <code>RangeError</code> 快失败，不再物化 2^32 元素吃爆内存；<code>Array.length</code> 写入补 ToUint32≠ToNumber 校验；<code>arraySpeciesCreate</code> 补长度上限校验；<code>Promise</code> 自解析检查前移到 pending 分支之前（此前永不可达，<code>resolve-self</code> 族永久挂死）；迭代器 helper（<code>forEach</code>/<code>some</code>/<code>every</code>/<code>find</code>/<code>includes</code>）由 eager 收集改惰性驱动 + 短路即 <code>IteratorClose</code>；迭代器 <code>next()</code>/<code>value</code> getter 抛错不再被吞成 <code>(undefined, not-done)</code>；<code>JSON.stringify</code> 环检测由静态 <code>hasCycle</code> 改递归路径栈，覆盖 <code>toJSON</code>/<code>replacer</code> 动态造环；<code>unshift</code> 空参、<code>replaceAll</code> 空匹配两处死循环修复</p>
 <ul class="rel-points">
 <li>A/B：超时挂死 <strong>83 → 6</strong>、crashed 0，built-ins <strong>75.08% → 75.40%</strong>（17914 → 17992，+78）、全量 80.69% → 80.85%，language 86.3125% 逐位持平零回归</li>
@@ -249,28 +249,28 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-17-0">
 <h2>v0.17.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-04</span><span class="rel-tag">性能</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.17.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-04</span><span class="rel-tag">性能</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.17.0">Release</a></div>
 <p class="rel-summary">通用帧 Locals 随帧池化复用（<code>acquireFrame</code> 命中即复用底层数组、命中时清零保 TDZ 语义，四条逃逸路径用闭包空判定 + 生成器前导帧判定 + 底层指针判等逐一拦下，容量 &gt;512 的病态大帧不入池）—— fib28 堆分配 <strong>-88%</strong>、wall <strong>418ms → 341ms（-18%）</strong>；冷启动 <code>splitDots</code> 由逐字符拼接改为 <code>IndexByte</code> 子串切分，<code>SetupGlobals</code> 每次少约 4 万次小分配，启动 10ms → 9ms；test262 基线随 <code>2b499cc</code> 刷新，language 86.3% 守住批次地板</p>
 </div>
 
 
 <div class="rel-entry" id="v0-16-0">
 <h2>v0.16.0</h2>
-<div class="rel-meta"><span class="rel-date">2026-11-02</span><span class="rel-tag">语言</span><span class="rel-tag">test262</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.16.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-11-02</span><span class="rel-tag">语言</span><span class="rel-tag">test262</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.16.0">Release</a></div>
 <p class="rel-summary"><code>ArrayBuffer.prototype.transfer</code> / <code>transferToFixedLength</code>（ES2024）落地 —— 分离转移语义与 TypedArray 视图同步；test262 口径核销完成：<code>docs/test262-gate.md</code> 成为合规率唯一权威口径，批次地板（language 85% / built-ins 50% / 全量 80%）进 CI 闸门（<code>test262-gate-floors.json</code> + <code>check-compliance.py</code> 强化），未登记 harness 全部登记、skipped 归零；现编现跑 language 86.3%、built-ins 75.1%、全量 80.7%</p>
 </div>
 
 
 <div class="rel-entry" id="v0-15-34">
 <h2>v0.15.34</h2>
-<div class="rel-meta"><span class="rel-date">2026-10-30</span><span class="rel-tag">GUI</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.15.34">Release</a></div>
+<div class="rel-meta"><span class="rel-date">2026-10-30</span><span class="rel-tag">GUI</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.15.34">Release</a></div>
 <p class="rel-summary">新增 <code>apps/devtools/</code> 交互式 GUI 调试面板（Inspector v2，纯脚本零内核改动）：元素树展开/选中/多窗口切换、按 path 回查节点 props 与布局盒、console 留存级别过滤、<code>devEval</code> 跨调用保持状态的 REPL（历史 100 条）、<code>devSnapshot</code> 性能摘要行；纳入 apps 无头冒烟套件</p>
 </div>
 
 
 <div class="rel-entry" id="v0-15-30">
 <h2>v0.15.30 ~ 0.15.33</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">test262</span><span class="rel-tag">工程化</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.15.30 ~ 0.15.33">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">test262</span><span class="rel-tag">工程化</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.15.30 ~ 0.15.33">Release</a></div>
 <p class="rel-summary">补丁系列：test262 批次 23~26 + 发版流水线三处修订</p>
 <ul class="rel-points">
 <li>引擎：test262 批次 23~26 入库（正则 unicodeSets <code>v</code> 标志、闭包外层绑定读取走活 binding cell、<code>Number.prototype.toString</code> 任意进制最短往返、<code>Math.f16round</code>（ES2024）、<code>Error.prototype</code> 原型链装配与实例 <code>name</code>/<code>message</code> 覆写语义），built-ins 合规率 73.9% → 75.0%。工程化：<code>release.yml</code> 判重升级为包级 <code>versions</code> 列表交叉核对（防单条 <code>npm view</code> 抖动误判未发布）</li>
@@ -283,7 +283,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-15-18">
 <h2>v0.15.18 ~ 0.15.29</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">test262</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.15.18 ~ 0.15.29">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">test262</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.15.18 ~ 0.15.29">Release</a></div>
 <p class="rel-summary">补丁系列：test262 批次 17~22 + 引擎与平台壳成对发布闸门</p>
 <ul class="rel-points">
 <li>补丁系列：test262 批次 17~22 持续入库（Map/Set 迭代器 next 补齐、Promise.allKeyed / allSettledKeyed、thenable 采纳、Date setter 族参数强转修复，built-ins 合规率 71.1% → 73.9%）</li>
@@ -294,7 +294,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-15-1">
 <h2>v0.15.1 ~ 0.15.17</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">test262</span><span class="rel-tag">移动端</span><span class="rel-tag">性能</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.15.1 ~ 0.15.17">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">test262</span><span class="rel-tag">移动端</span><span class="rel-tag">性能</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.15.1 ~ 0.15.17">Release</a></div>
 <p class="rel-summary">补丁系列：test262 批次 11~16 + 移动端 libgox 双 ABI 重建</p>
 <ul class="rel-points">
 <li>补丁系列：test262 批次 11~16 持续入库（含 Map/Set 品牌检查）</li>
@@ -307,7 +307,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-15-0">
 <h2>v0.15.0</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">test262</span><span class="rel-tag">折叠屏</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.15.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">test262</span><span class="rel-tag">折叠屏</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.15.0">Release</a></div>
 <p class="rel-summary">language 合规率跨过 97%，foldable 适配链路成型</p>
 <ul class="rel-points">
 <li><strong>test262 <code>language</code> 合规率提到 97%</strong>（较 0.14.x 的 85.6% 再提 11.4pp）</li>
@@ -321,7 +321,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-14-1">
 <h2>v0.14.1</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><span class="rel-tag">折叠屏</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.14.1">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><span class="rel-tag">折叠屏</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.14.1">Release</a></div>
 <p class="rel-summary">X11 修复与折叠屏适配落地，官网首页示例同步换成自适应列表页</p>
 <ul class="rel-points">
 <li>X11 后端修复（PutImage 行带切分、事件 type-switch 值类型）</li>
@@ -335,7 +335,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-14-0">
 <h2>v0.14.0</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.14.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.14.0">Release</a></div>
 <p class="rel-summary">JSX 插值子节点自动响应式，写法更接近 Solid</p>
 <ul class="rel-points">
 <li>JSX 插值子节点自动响应式（Solid 语义）：<code>&lt;text&gt;count: { count()}&lt;/text&gt;</code> 在解析期自动包成函数子节点，不再需要 <code>{() =&gt; …}</code> 手写闭包</li>
@@ -347,7 +347,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-13-0">
 <h2>v0.13.0</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.13.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.13.0">Release</a></div>
 <p class="rel-summary">Prism 设计系统落地，GUI 组件整体重绘一遍</p>
 <ul class="rel-points">
 <li>Prism 设计系统（S0–S8）：GUI 基础组件全面重设计</li>
@@ -358,7 +358,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-12-0">
 <h2>v0.12.0</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><span class="rel-tag">性能</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.12.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><span class="rel-tag">性能</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.12.0">Release</a></div>
 <p class="rel-summary">光栅链路接上覆盖率抗锯齿，斜线与圆弧不再硬边</p>
 <ul class="rel-points">
 <li>光栅链路接上覆盖率抗锯齿：斜线 / 圆弧 / 环带不再是硬边（<code>fillRingAA</code> / <code>fillDiscAA</code> 等 AA 图元）</li>
@@ -368,7 +368,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-11-0">
 <h2>v0.11.0</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><span class="rel-tag">媒体</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.11.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><span class="rel-tag">媒体</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.11.0">Release</a></div>
 <p class="rel-summary">媒体组件真的能播；GPU 呈现后端原型开工</p>
 <ul class="rel-points">
 <li>媒体组件真的能播：<code>&lt;video&gt;</code> / <code>&lt;audio&gt;</code> 配上 <code>gfx/softmedia</code> 软件媒体后端（视频 GIF / MJPEG，音频 WAV + PulseAudio，Linux 默认构建启用），<code>&lt;audio&gt;</code> 为新标签、<code>&lt;video&gt;</code> 新增 <code>fit</code>，缺能力依旧诚实降级</li>
@@ -382,7 +382,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-10-0">
 <h2>v0.10.0</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">折叠屏</span><span class="rel-tag">GUI</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.10.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">折叠屏</span><span class="rel-tag">GUI</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.10.0">Release</a></div>
 <p class="rel-summary">折叠屏适配 API 落地，三端宿主接上姿态上报</p>
 <ul class="rel-points">
 <li>折叠屏适配：<code>gx/screen</code> 的 <code>posture</code> / <code>hinge</code> / <code>regions</code> / <code>splitRatio</code> / <code>hingeOrientation</code> 读数，<code>gx/viewport</code> 的 <code>reservedRegions</code> / <code>hasFold</code> / <code>layoutMode</code> / <code>widthClass</code>，opt-in 的 <code>avoidReserved</code> 折痕避让</li>
@@ -395,7 +395,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-9-0">
 <h2>v0.9.0</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><span class="rel-tag">工具链</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.9.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><span class="rel-tag">工具链</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.9.0">Release</a></div>
 <p class="rel-summary">数据展示与反馈组件成批落地，主题系统可用</p>
 <ul class="rel-points">
 <li><code>table</code> / <code>tree</code> / <code>list-item</code> 数据展示组件、<code>tabs</code> 选项卡、<code>tooltip</code> 悬停提示</li>
@@ -410,7 +410,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-8-0">
 <h2>v0.8.0</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">test262</span><span class="rel-tag">工具链</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.8.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">test262</span><span class="rel-tag">工具链</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.8.0">Release</a></div>
 <p class="rel-summary">test262 流水线与性能基准 harness 上线</p>
 <ul class="rel-points">
 <li>Test262 合规率流水线（定时跑 language 套件、徽章自动回写）</li>
@@ -425,7 +425,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-7-0">
 <h2>v0.7.0</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">工具链</span><span class="rel-tag">移动端</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.7.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">工具链</span><span class="rel-tag">移动端</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.7.0">Release</a></div>
 <p class="rel-summary">签名与打包链路打通，移动端构建自动化</p>
 <ul class="rel-points">
 <li><code>gox cert</code> 一键生成各平台签名证书、<code>gox build android</code> 自动接入签名、<code>gox create</code> 生成 certs/ 目录</li>
@@ -437,7 +437,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-6-0">
 <h2>v0.6.0</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><span class="rel-tag">工具链</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.6.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">GUI</span><span class="rel-tag">工具链</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.6.0">Release</a></div>
 <p class="rel-summary">macOS 窗口后端补齐，桌面三平台齐</p>
 <ul class="rel-points">
 <li>macOS 窗口后端 cocoa（桌面 GUI 三平台齐）；<code>gox dev</code> 热更新、<code>gox.json</code> 项目配置、<code>gox build</code> 统一构建入口</li>
@@ -447,7 +447,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-5-0">
 <h2>v0.5.0</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">原生能力</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.5.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">原生能力</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.5.0">Release</a></div>
 <p class="rel-summary">原生能力层六个模块一次性落地</p>
 <ul class="rel-points">
 <li>原生能力层六个内置模块（gx/device · gx/app · gx/geo · gx/media · gx/permission · gx/viewport）</li>
@@ -457,7 +457,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 <div class="rel-entry" id="v0-4-0">
 <h2>v0.4.0</h2>
-<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">工具链</span><span class="rel-tag">GUI</span><a class="rel-link" href="https://github.com/14752222/Gox/releases/tag/vv0.4.0">Release</a></div>
+<div class="rel-meta"><span class="rel-date">—</span><span class="rel-tag">工具链</span><span class="rel-tag">GUI</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/vv0.4.0">Release</a></div>
 <p class="rel-summary">脚手架与路由成为内置模块</p>
 <ul class="rel-points">
 <li>脚手架 <code>gox create</code>；路由 <code>gx/router</code> 与屏幕 <code>gx/screen</code> 成为内置模块</li>

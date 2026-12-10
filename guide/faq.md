@@ -39,4 +39,4 @@ go run ./packager -h   # 打包器用法
 
 常见的"字不对/显示怪"类问题,先用 `gox version` 对齐版本再排查: 0.4.1 修的是字形缓存别名(重绘后整屏汉字同形),0.4.2 修的是 `<text>` 内容画两遍(重影), 0.4.3 修的是 `font` 不继承。遇到现象先升级到最新版再复现。
 
-想新增标准库 API 或深入理解回调桥与内存管理,阅读 [JavaScript Runtime API 实现教程](https://github.com/14752222/Gox/blob/main/docs/js-runtime-api-tutorial.md)。
+想新增标准库 API 或深入理解回调桥与内存管理,阅读 [JavaScript Runtime API 实现教程](https://github.com/gox147/Gox/blob/main/docs/js-runtime-api-tutorial.md)。

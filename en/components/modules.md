@@ -119,7 +119,7 @@ const b = makeCounter("B");
 
 ## gx/router Routing {#router}
 
-The router is a **built-in module** (landed on 2026-09-21, with zero changes to the rendering kernel): the route table, parameter matching, three-level guards, history stack, lazy loading, and multi-window scoping all live in the module, while page switching still uses the kernel's existing "function children + keep-alive branch". For the full manual see [docs/gui-router.md](https://github.com/14752222/Gox/blob/main/docs/gui-router.md).
+The router is a **built-in module** (landed on 2026-09-21, with zero changes to the rendering kernel): the route table, parameter matching, three-level guards, history stack, lazy loading, and multi-window scoping all live in the module, while page switching still uses the kernel's existing "function children + keep-alive branch". For the full manual see [docs/gui-router.md](https://github.com/gox147/Gox/blob/main/docs/gui-router.md).
 
 | View / function | Description |
 | --- | --- |

@@ -45,7 +45,7 @@ pnpm preview        # 本地预览构建产物
 
 ## 部署流程
 
-官网源码在本仓库，**构建与部署都在主仓库 [Gox](https://github.com/14752222/Gox)** 的
+官网源码在本仓库，**构建与部署都在主仓库 [Gox](https://github.com/gox147/Gox)** 的
 `.github/workflows/pages.yml`（本仓库不含构建产物、不碰 Pages）。
 
 1. 本仓库提交并推送到 `gox-website` 的 `main`；

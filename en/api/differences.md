@@ -72,5 +72,5 @@ Handy for quick checks when migrating from another runtime — the names below *
 | Missing from modules | `gx/gfx.alert`, `gx/gfx.confirm`, `gx/gfx.openFile`, `gx/gfx.saveFile`, `gx/view.each`, `gx/view.show` (the former live in `gx/dialog`, the latter are element-level directives) |
 
 ::: tip Want to check whether an API actually exists?
-The most direct way is to ask the REPL: `typeof someName` — `"undefined"` means no. To list all exports of a module, use a namespace import + `Object.keys`: `import * as s from "gx/solid"; Object.keys(s)`. For full implementation-level details, see the [JavaScript Runtime API implementation tutorial](https://github.com/14752222/Gox/blob/main/docs/js-runtime-api-tutorial.md).
+The most direct way is to ask the REPL: `typeof someName` — `"undefined"` means no. To list all exports of a module, use a namespace import + `Object.keys`: `import * as s from "gx/solid"; Object.keys(s)`. For full implementation-level details, see the [JavaScript Runtime API implementation tutorial](https://github.com/gox147/Gox/blob/main/docs/js-runtime-api-tutorial.md).
 :::

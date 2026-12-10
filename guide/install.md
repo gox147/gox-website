@@ -55,7 +55,7 @@ npx goxjs app.js               # 或者不全局安装,直接跑
 环境要求 Go 1.26+:
 
 ```bash
-git clone https://github.com/14752222/Gox.git
+git clone https://github.com/gox147/Gox.git
 cd Gox
 go build ./cmd/gox  # Windows 下生成 gox.exe,类 Unix 下生成 gox
 ./gox app.js        # 之后用 ./gox 替代教程中的 gox

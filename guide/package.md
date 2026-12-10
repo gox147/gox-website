@@ -26,4 +26,4 @@ go run ./packager app.js --gui --target linux/amd64    # 纯 Go 交叉编译
 整个运行时是纯 Go(无 cgo),所以 `--target linux/amd64` 在 Windows 上也能直接编,不需要目标机的交叉工具链。
 :::
 
-各平台的分发注意事项(Windows 图标与签名、Linux 打包格式、macOS .app bundle)见 [docs/desktop-distribution.md](https://github.com/14752222/Gox/blob/main/docs/desktop-distribution.md)。
+各平台的分发注意事项(Windows 图标与签名、Linux 打包格式、macOS .app bundle)见 [docs/desktop-distribution.md](https://github.com/gox147/Gox/blob/main/docs/desktop-distribution.md)。

@@ -334,8 +334,8 @@ frames are fully decoupled from row count.
 ---
 
 Sources: [`docs/performance.md`](https://github.com/gox147/Gox/blob/main/docs/performance.md),
-[`docs/test262-builtins-clusters.md`](https://github.com/14752222/Gox/blob/main/docs/test262-builtins-clusters.md),
-[`docs/compat-matrix.md`](https://github.com/14752222/Gox/blob/main/docs/compat-matrix.md).
+[`docs/test262-builtins-clusters.md`](https://github.com/gox147/Gox/blob/main/docs/test262-builtins-clusters.md),
+[`docs/compat-matrix.md`](https://github.com/gox147/Gox/blob/main/docs/compat-matrix.md).
 
 Next stop: [Limits and Common Pitfalls](/en/components/limits) for the itemised gaps, or back to
 the [Tutorials](/en/guide/) to start writing code.

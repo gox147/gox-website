@@ -8,7 +8,7 @@ description: Gox GUI 表单控件：button、checkbox/radio/switch、input、tex
 全部是受控组件,显示只看 prop,交互只派发回调(见[第 0 节约定 ③](/components/))。唯一的例外是 [`<upload>`](#upload):选文件的结果(系统给的路径)无法由脚本自己构造,所以它**受控/非受控两用**。
 
 ::: tip 各小节顶部的截图不是画的,是渲染出来的
-截图由 [`testdata/shots/<组件>.js`](https://github.com/14752222/Gox/tree/main/testdata/shots) 经离屏光栅化生成(弹层类拍的是展开态),图上就是渲染层真实会画出的像素。本仓库提交的是 macOS 一套;Windows / Linux 由 [CI 矩阵](https://github.com/14752222/Gox/blob/main/.github/workflows/desktop-shots.yml)各出一套 artifact —— 字体来自各平台系统字体,三平台的像素本来就该不一样。自己重新生成:`GOX_SHOTS_OUT=<目录> go test ./gfx/ -run TestGalleryShotScripts`。
+截图由 [`testdata/shots/<组件>.js`](https://github.com/gox147/Gox/tree/main/testdata/shots) 经离屏光栅化生成(弹层类拍的是展开态),图上就是渲染层真实会画出的像素。本仓库提交的是 macOS 一套;Windows / Linux 由 [CI 矩阵](https://github.com/gox147/Gox/blob/main/.github/workflows/desktop-shots.yml)各出一套 artifact —— 字体来自各平台系统字体,三平台的像素本来就该不一样。自己重新生成:`GOX_SHOTS_OUT=<目录> go test ./gfx/ -run TestGalleryShotScripts`。
 :::
 
 ### `<button>` {#button}

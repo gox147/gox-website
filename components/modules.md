@@ -119,7 +119,7 @@ const b = makeCounter("B");
 
 ## gx/router 路由 {#router}
 
-路由是**内置模块**(2026-09-21 落地,渲染内核一行未改):路由表、参数匹配、三级守卫、 历史栈、懒加载、多窗口作用域都在模块里,而页面切换仍然走内核既有的"函数子节点 + keep-alive 分支"。 完整手册见 [docs/gui-router.md](https://github.com/14752222/Gox/blob/main/docs/gui-router.md)。
+路由是**内置模块**(2026-09-21 落地,渲染内核一行未改):路由表、参数匹配、三级守卫、 历史栈、懒加载、多窗口作用域都在模块里,而页面切换仍然走内核既有的"函数子节点 + keep-alive 分支"。 完整手册见 [docs/gui-router.md](https://github.com/gox147/Gox/blob/main/docs/gui-router.md)。
 
 | 视图 / 函数 | 说明 |
 | --- | --- |

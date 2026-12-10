@@ -55,7 +55,7 @@ npx goxjs app.js               # or run it without a global install
 Requires Go 1.26+:
 
 ```bash
-git clone https://github.com/14752222/Gox.git
+git clone https://github.com/gox147/Gox.git
 cd Gox
 go build ./cmd/gox  # produces gox.exe on Windows, gox on Unix-like systems
 ./gox app.js        # then use ./gox in place of gox in the tutorials
