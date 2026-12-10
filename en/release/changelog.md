@@ -6,9 +6,9 @@ description: Every Gox release, one card per version — newest first, with rele
 # Changelog
 
 <div class="docs-version-banner" role="note">
-  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.29.0</b>.</span>
+  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.30.0</b>.</span>
   <a href="https://github.com/14752222/Gox/releases/latest">Latest release</a>
-  <a href="../release/#rel-highlights">What changed in 0.29.0</a>
+  <a href="../release/#rel-highlights">What changed in 0.30.0</a>
 </div>
 
 Every Gox release, **newest first**, one card per version. The card header carries the version, release date and tags;
@@ -25,6 +25,7 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 ## Version index
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-30-0">0.30.0</a><span>2026-12-10</span></li>
   <li><a href="./changelog#v0-29-0">0.29.0</a><span>2026-12-09</span></li>
   <li><a href="./changelog#v0-28-0">0.28.0</a><span>2026-11-20</span></li>
   <li><a href="./changelog#v0-27-0">0.27.0</a><span>2026-11-19</span></li>
@@ -59,6 +60,20 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 </ul>
 
 ## All versions
+
+<div class="rel-entry" id="v0-30-0">
+<h2>0.30.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-10</span><span class="rel-tag">fix</span><span class="rel-tag">GPU</span><span class="rel-tag">testing</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.30.0">Release notes</a></div>
+<p class="rel-summary">Degraded GPU path no longer freezes the window — pinned down pixel by pixel on a real window — <strong>5 commits</strong> on <code>main</code> since v0.29.0</p>
+<ul class="rel-points">
+<li>① <strong>Fix (9 lines of production code)</strong>: <code>ShowRegions</code> in <code>gfx/gpu/backend_wgpu.go</code> now returns early on <code>swapBroken</code> before <code>ensureTargets</code> — once the swapchain degrades permanently at runtime, every frame is delegated whole to <code>inner</code> (CPU blit). Previously only the failing frame was delegated; afterwards Gox kept rendering offscreen and did an empty present, leaving the <strong>real window frozen on the pre-degradation frame</strong>: no crash, no error, just no updates</li>
+<li>② <strong>Verification</strong>: <code>TestSwapchainBrokenFallback</code> (fake <code>inner</code>) pins delegation semantics — 3 consecutive frames delegated, same frame buffer, dirty regions intact; x11 e2e <strong>stage 4</strong> pins the same promise to real-window pixels — after degradation two frames with <strong>swapped content</strong> are pushed (orange/black then black/orange) and <code>XGetImage</code> must read back the second one pixel by pixel, <strong>5/5</strong> green in isolated processes; injection via <code>s.swapBroken = true</code> + <code>degradeSwapchain()</code> is equivalent to the <code>acquireSwap</code> failure branch and touches no production path</li>
+<li>③ <strong>Drift audit</strong>: <code>main</code> drifted 2 commits since <code>60895e6</code> (<code>4b80e27</code> touched <code>ShowRegions</code> production code); three-track regression, 26-component A/B (threshold 0), x11 e2e 5/5 and 6-target cross-compilation all green, <code>TestGPUPresentPixelExact</code> <strong>0/120000</strong> differing pixels; record in <code>docs/gpu-track-audit.md</code></li>
+<li><strong>Caveat</strong>: all of the above is the Xvfb + software-adapter fallback configuration, pinning wiring correctness and <strong>producing no performance numbers</strong>; remaining real-GPU items on the A path are unchanged. No new test262 batch this release — conformance stays at built-ins 82.4% / language 87.0% / overall 84.7%</li>
+<li>No public API added or removed; npm main package and the 4 mobile sub-packages move to <code>0.30.0</code> together; the <code>gox create</code> template still writes <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
+
 
 <div class="rel-entry" id="v0-29-0">
 <h2>0.29.0</h2>

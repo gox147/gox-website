@@ -6,9 +6,9 @@ description: Gox 全部版本的发版记录 —— 一版一卡，按时间倒�
 # 更新日志
 
 <div class="docs-version-banner" role="note">
-  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.29.0</b>。</span>
+  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.30.0</b>。</span>
   <a href="https://github.com/14752222/Gox/releases/latest">看最新发布</a>
-  <a href="../release/#rel-highlights">看 0.29.0 改了什么</a>
+  <a href="../release/#rel-highlights">看 0.30.0 改了什么</a>
 </div>
 
 Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是版本号、发版日期和标签，正文第一行是一句话摘要，
@@ -25,6 +25,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 ## 版本索引
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-30-0">v0.30.0</a><span>2026-12-10</span></li>
   <li><a href="./changelog#v0-29-0">v0.29.0</a><span>2026-12-09</span></li>
   <li><a href="./changelog#v0-28-0">v0.28.0</a><span>2026-11-20</span></li>
   <li><a href="./changelog#v0-27-0">v0.27.0</a><span>2026-11-19</span></li>
@@ -59,6 +60,20 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 </ul>
 
 ## 全部版本
+
+<div class="rel-entry" id="v0-30-0">
+<h2>v0.30.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-10</span><span class="rel-tag">修复</span><span class="rel-tag">GPU</span><span class="rel-tag">测试</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.30.0">Release</a></div>
+<p class="rel-summary">GPU 降级路径不再冻帧 —— 真窗口逐像素钉住「降级后每帧继续出图」 —— 自 v0.29.0 起 <code>main</code> 累计 <strong>5 个提交</strong></p>
+<ul class="rel-points">
+<li>① <strong>修复（9 行生产代码）</strong>：<code>gfx/gpu/backend_wgpu.go</code> 的 <code>ShowRegions</code> 在 <code>ensureTargets</code> 之前增加 <code>swapBroken</code> 早退分支 —— 交换链运行期永久降级后，每一帧整帧委托 <code>inner</code>（CPU blit）。此前只兑现了「失效当帧」的那一次委托，降级后照旧离屏渲染 + 空 present，<strong>真窗口冻在降级前的陈旧帧</strong>：不崩、不报错，只是不再更新</li>
+<li>② <strong>验证</strong>：<code>TestSwapchainBrokenFallback</code>（伪 <code>inner</code>）钉委托语义 —— 连续 3 帧逐帧委托、帧缓冲同一、脏区无损；x11 e2e <strong>阶段 4</strong> 把同一承诺钉到真窗口像素上 —— 置位降级后连推两帧<strong>内容互换</strong>的图（左橙右黑 → 左黑右橙），<code>XGetImage</code> 逐像素必须读到后一帧，独立进程 <strong>5/5 全绿</strong>；注入用 <code>s.swapBroken = true</code> + <code>degradeSwapchain()</code> 与 <code>acquireSwap</code> 失败分支等价，不额外改生产路径</li>
+<li>③ <strong>漂移核销</strong>：<code>main</code> 自 <code>60895e6</code> 漂移 2 笔（<code>4b80e27</code> 动 <code>ShowRegions</code> 生产代码），三轨回归、26 组件 A/B（阈值 0）、x11 e2e 5/5、交叉编译 6 目标全绿，<code>TestGPUPresentPixelExact</code> 差异像素 <strong>0/120000</strong>；记录落 <code>docs/gpu-track-audit.md</code></li>
+<li><strong>口径</strong>：以上全部为 Xvfb + 软件适配器兜底口径，钉接线正确性、<strong>不产生性能数字</strong>；A 路径真机剩余项不变。本版未跑新 test262 批次，合规率维持 built-ins 82.4% / language 87.0% / 全量 84.7%</li>
+<li>无公共 API 增删；npm 主包与 4 个移动端子包同号推进到 <code>0.30.0</code>；<code>gox create</code> 模板仍写 <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
+
 
 <div class="rel-entry" id="v0-29-0">
 <h2>v0.29.0</h2>

@@ -1,15 +1,15 @@
 ---
 title: Latest Release
-description: The current Gox release, v0.29.0 — what changed, which numbers moved and where the known gaps are; full history lives in the changelog.
+description: The current Gox release, v0.30.0 — what changed, which numbers moved and where the known gaps are; full history lives in the changelog.
 ---
 
 # Latest Release
 
-Current release: **v0.29.0** (2026-12-09). This page covers the **most recent release only**; every earlier version is in the [changelog](/en/release/changelog).
+Current release: **v0.30.0** (2026-12-10). This page covers the **most recent release only**; every earlier version is in the [changelog](/en/release/changelog).
 
 ::: tip Three ways to look up a version
 - **This site**: this page + the [changelog](/en/release/changelog) (everything, newest first)
-- **GitHub**: [Releases](https://github.com/14752222/Gox/releases) — the original notes, including checksums
+- **GitHub**: [Releases](https://github.com/gox147/Gox/releases) — the original notes, including checksums
 - **Command line**: `gox version` — prints the version, commit and toolchain; paste all four lines in a bug report
 :::
 
@@ -19,77 +19,71 @@ Current release: **v0.29.0** (2026-12-09). This page covers the **most recent re
 
 | What you care about | The answer for this release |
 | --- | --- |
-| Is upgrading worth it | `npm i -g @goxjs/goxjs@latest` — two new modules (`gx/agent` agent side, `gx/sunshine` streaming control plane), another notch off the first frame; your scripts and GUI code stay as they are |
-| Language conformance | test262 built-ins **82.2% → 82.4%**, language **87.0%**, overall **84.6% → 84.7%**, with **zero regressions** |
-| Startup and present | Window-creation round trips **4 → 3 → 2** (two independent batches), X11 4K full-frame pixel copy **-52.03%**, built-in `length` table **-10.30%** |
-| New capability | `gx/agent` agent side (screen capture + input injection + H.264/H.265 hardware encoding), `gx/sunshine` control plane (pairing PIN / game library / competitive profile push / Moonlight launch command) |
-| Any pitfalls | No breaking changes; one "closure-level this memo" optimisation was **disproved and archived** after four iterations; the streaming data plane (real-machine 4K60) is **not verified** in this round |
+| Is upgrading worth it | `npm i -g @goxjs/goxjs@latest` — one runtime fix: after the GPU swapchain **degrades permanently at runtime, the real window no longer freezes on a stale frame**; every later frame keeps going out through CPU blit. No API, script or GUI code changes |
+| Language conformance | **No new batch this release**; test262 stays at v0.29.0's built-ins **82.4%** / language **87.0%** / overall **84.7%** |
+| Performance | **No performance work, so no new numbers**; the added tests pin wiring correctness only and deliberately produce no perf figures |
+| Any pitfalls | No breaking changes; the degraded path is still verified under **Xvfb + software-adapter fallback conditions**, and the remaining real-GPU items are unchanged from the previous release |
 
 </div>
 
 ## Highlights {#rel-highlights}
 
-### Agent side and streaming control plane join mainline
+### Degrading no longer freezes the window
 
-This release moves remote-control capability into the runtime mainline as two built-in modules:
+When `acquireSwap` fails at runtime, the wgpu backend **degrades permanently** (sets `swapBroken`). The promise is
+"degrade, not fail — the window must not stop updating because the GPU went sideways": from that moment on, every frame
+is delegated whole to `inner` (CPU blit).
 
-- `gx/agent` — agent side: screen capture, input injection, H.264/H.265 video streaming (NVENC / QSV / VAAPI hardware encoding preferred); Linux via X11/XTEST, Windows via syscalls, other platforms **degrade honestly**;
-- `gx/sunshine` — streaming control plane: pairing PIN, client management, game library add/remove, competitive profile push and restart, Moonlight launch-command generation.
+The previous release only honoured that promise for **the failing frame** — the delegation lives in `acquireSwap`'s
+failure branch. After that, control still reached `ensureTargets`, so Gox kept rendering offscreen with no swapchain and
+then did an empty present: **the real window kept showing the last pre-degradation frame and the picture froze**. No
+crash, no error — a "alive but stale" failure, which is harder to notice than a crash.
 
-Documentation ships with it: `docs/agent-guide.md` (capabilities and permissions), the [4K 60fps competitive streaming route analysis](https://github.com/14752222/Gox/blob/main/docs/4k60-competitive-streaming-roadmap.md), and `docs/sunshine-hybrid-deploy.md` (Gox control plane + Sunshine data plane + Moonlight client).
+This release moves the early return ahead of `ensureTargets` (`gfx/gpu/backend_wgpu.go`, **9 lines of production code**):
 
-> **The gap is stated here**: the control plane is verified against a mock TLS server; the real-machine 4K60 data plane
-> needs a GPU host, which this sandbox (Xvfb, no GPU) cannot provide — **there is no measured data for that part in this round**.
+```go
+// Runtime permanent degradation (swapBroken): every later frame is delegated
+// whole to inner (CPU blit) — never offscreen render + empty present, which
+// would freeze the real window on a stale frame. Placed before
+// ensureTargets: degraded frames need no GPU target textures at all.
+if s.swapBroken && s.inner != nil {
+	s.inner.ShowRegions(img, rects)
+	return
+}
+```
 
-### Two rounds off the window-creation round trip
+### Two verification layers: semantics first, then pixels
 
-<div class="rel-table-wrap">
+| Verification | What it pins | Result |
+| --- | --- | --- |
+| `TestSwapchainBrokenFallback` (fake `inner`) | Delegation **semantics**: 3 consecutive frames delegated one by one, same frame buffer, dirty regions intact | Pass |
+| `TestSwapchainX11WindowE2E` stage 4 (real window) | Delegation **result**: after degradation, push two frames with **swapped content**; `XGetImage` must read back the second one, pixel by pixel | **5/5** green in isolated processes |
 
-| Change | Result |
-| --- | --- |
-| Two `InternAtom` calls during window creation pipelined | First-frame synchronous round trips **4 → 3**, that segment **-40.6%** (12/15 runs) |
-| Lazy keyboard-map construction | Round trips **3 → 2**, that segment **-9.5%** (10/15 runs) |
+Two deliberate choices in stage 4:
 
-</div>
+- **Swapped frame content** (orange/black, then black/orange) rules out "we happened to read a pre-degradation leftover" —
+  the read-back equals frame two only if CPU blit really keeps presenting after degradation;
+- **Equivalent injection**: the test lives in the same package as the backend and sets `s.swapBroken = true` plus calls
+  `degradeSwapchain()`, exactly the state change of `acquireSwap`'s failure branch, touching no production path.
 
-Both are independent batches, each carrying same-machine paired A/B data; together they halve the synchronous round trips
-in the window-creation phase.
+> **The caveat, stated plainly**: all of the above is the **Xvfb + software-adapter fallback configuration**; it pins wiring
+> correctness and produces no performance numbers. The remaining real-GPU items on the A path are unchanged.
 
-### Runtime and present path
+### Drift audit
 
-- **Built-in `length` table** grouped by root + zero-copy decode: `SetupGlobals` **-10.30%** (9/10 runs), binary size **-4KB**, allocation count unchanged;
-- **X11 present pixel copy** re-packed on 32-bit words + buffer reuse: 4K full frame **-52.03%** (8/8 runs), first frame **-2.75%**.
-
-### Correctness work
-
-- `JSON.parse` `reviver` path splits on `IsArray` (`InternalizeJSONProperty`), closing revoked-proxy semantics;
-- Revoked proxy residuals: `IsConcatSpreadable` read through the `get` trap (lazy revoke takes effect), same issue on the `JSON.stringify` side;
-- Proxy `trap` / revoked validation completed: nested forwarding, invariant checks, `receiver` semantics;
-- `Temporal` argument and `options` validation gaps closed.
-
-### Measurement discipline and tooling
-
-- **Per-opcode cost table** reports for the first time: `fib28` 12.86M instructions / 7.9ns per instruction — the denominator for later work;
-- `buildinfo` now separates "benchmark run artefacts" from "source changes" — running a benchmark no longer dirties the next build;
-- The test262 clustering script gained a `--by-error` signature dimension, grouping gaps by cause instead of by file;
-- The built-in `length` table completeness gate is registered as a named CI step.
-
-> One "closure-level this memo" optimisation was **disproved** by A/B after four iterations; it is archived together with
-> the "no cache" control group — an unproven gain is not reported as a win.
-
-### GPU present verification
-
-Both the resize-reconfigure path (`acquireSwap` runtime `Unconfigure`/`Configure` branch, `ensureTargets` rebuilding for the
-new size) and the dirty-region `ShowRegions` path now have real-window present verification, hardening the A path down to
-"pixels actually visible".
+Before release the three tracks (`nogpu=none` / `wgpu=software` / `cgo=none`) were re-run as usual: `main` had drifted
+2 commits since `60895e6` (one of them, `4b80e27`, touched `ShowRegions` production code). Three-track regression, the
+26-component A/B (threshold 0), x11 e2e 5/5 and cross-compilation of 6 targets are all green, with
+`TestGPUPresentPixelExact` showing **0/120000** differing pixels — no drift, a pure audit window. The record lives in
+`docs/gpu-track-audit.md`.
 
 ## Compatibility
 
 | Item | Impact |
 | --- | --- |
-| Public API | Two new modules (`gx/agent`, `gx/sunshine`), nothing removed; during 0.x a minor release may break things — run your own tests before upgrading |
+| Public API | Nothing added or removed; `ShowRegions` only behaves differently in the rare case where the GPU is already degraded (frozen frame → keeps presenting) |
 | Scripts | No breaking changes in this release |
-| npm | Main package and the four mobile sub-packages move to `0.29.0` together |
+| npm | Main package and the four mobile sub-packages move to `0.30.0` together |
 | Scaffolding | The `gox create` template keeps `@goxjs/goxjs: latest`, following npm's latest release |
 
 ## Upgrade
