@@ -83,7 +83,7 @@ Before release the three tracks (`nogpu=none` / `wgpu=software` / `cgo=none`) we
 | --- | --- |
 | Public API | Nothing added or removed; `ShowRegions` only behaves differently in the rare case where the GPU is already degraded (frozen frame → keeps presenting) |
 | Scripts | No breaking changes in this release |
-| npm | Main package and the four mobile sub-packages move to `0.30.0` together |
+| npm | Main package and the four mobile sub-packages move to `0.30.0` together; the four mobile sub-packages still return **404** on npm (each needs its own Trusted Publisher configured on npmjs.com — an out-of-repo action, a pre-existing gap that does not affect installing the main package) |
 | Scaffolding | The `gox create` template keeps `@goxjs/goxjs: latest`, following npm's latest release |
 
 ## Upgrade

@@ -70,7 +70,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 <li>② <strong>验证</strong>：<code>TestSwapchainBrokenFallback</code>（伪 <code>inner</code>）钉委托语义 —— 连续 3 帧逐帧委托、帧缓冲同一、脏区无损；x11 e2e <strong>阶段 4</strong> 把同一承诺钉到真窗口像素上 —— 置位降级后连推两帧<strong>内容互换</strong>的图（左橙右黑 → 左黑右橙），<code>XGetImage</code> 逐像素必须读到后一帧，独立进程 <strong>5/5 全绿</strong>；注入用 <code>s.swapBroken = true</code> + <code>degradeSwapchain()</code> 与 <code>acquireSwap</code> 失败分支等价，不额外改生产路径</li>
 <li>③ <strong>漂移核销</strong>：<code>main</code> 自 <code>60895e6</code> 漂移 2 笔（<code>4b80e27</code> 动 <code>ShowRegions</code> 生产代码），三轨回归、26 组件 A/B（阈值 0）、x11 e2e 5/5、交叉编译 6 目标全绿，<code>TestGPUPresentPixelExact</code> 差异像素 <strong>0/120000</strong>；记录落 <code>docs/gpu-track-audit.md</code></li>
 <li><strong>口径</strong>：以上全部为 Xvfb + 软件适配器兜底口径，钉接线正确性、<strong>不产生性能数字</strong>；A 路径真机剩余项不变。本版未跑新 test262 批次，合规率维持 built-ins 82.4% / language 87.0% / 全量 84.7%</li>
-<li>无公共 API 增删；npm 主包与 4 个移动端子包同号推进到 <code>0.30.0</code>；<code>gox create</code> 模板仍写 <code>@goxjs/goxjs: latest</code></li>
+<li>无公共 API 增删；npm 主包与 4 个移动端子包同号推进到 <code>0.30.0</code>（<strong>主包已发布并以产物自证</strong>：解包运行 <code>gox version</code> 报 <code>0.30.0</code> / commit <code>2062a57</code>；四个移动端子包仍因 npm 上未配 Trusted Publishing 而 404，历史缺口）；<code>gox create</code> 模板仍写 <code>@goxjs/goxjs: latest</code></li>
 </ul>
 </div>
 

@@ -77,7 +77,7 @@ if s.swapBroken && s.inner != nil {
 | --- | --- |
 | 公共 API | 无新增、无删除；`ShowRegions` 的行为变化只发生在 GPU 已降级的极少数情况下（由"冻帧"变为"继续出图"） |
 | 脚本代码 | 本版无破坏性变更 |
-| npm | 主包与四个移动端子包同号推进到 `0.30.0` |
+| npm | 主包与四个移动端子包同号推进到 `0.30.0`；四个移动端子包在 npm 上仍 **404**（需在 npmjs.com 为每个子包单独配 Trusted Publishing，仓库外动作，历史缺口，不影响主包安装） |
 | 脚手架 | `gox create` 模板的 `@goxjs/goxjs` 依赖仍为 `latest`，跟随 npm 最新发布 |
 
 ## 升级
