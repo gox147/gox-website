@@ -6,9 +6,9 @@ description: Gox 全部版本的发版记录 —— 一版一卡，按时间倒�
 # 更新日志
 
 <div class="docs-version-banner" role="note">
-  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.30.0</b>。</span>
+  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.31.0</b>。</span>
   <a href="https://github.com/gox147/Gox/releases/latest">看最新发布</a>
-  <a href="../release/#rel-highlights">看 0.30.0 改了什么</a>
+  <a href="../release/#rel-highlights">看 0.31.0 改了什么</a>
 </div>
 
 Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是版本号、发版日期和标签，正文第一行是一句话摘要，
@@ -25,6 +25,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 ## 版本索引
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-31-0">v0.31.0</a><span>2026-12-11</span></li>
   <li><a href="./changelog#v0-30-0">v0.30.0</a><span>2026-12-10</span></li>
   <li><a href="./changelog#v0-29-0">v0.29.0</a><span>2026-12-09</span></li>
   <li><a href="./changelog#v0-28-0">v0.28.0</a><span>2026-11-20</span></li>
@@ -61,7 +62,21 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 
 ## 全部版本
 
-<div class="rel-entry" id="v0-30-0">
+<div class="rel-entry" id="v0-31-0">
+<h2>v0.31.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-11</span><span class="rel-tag">性能</span><span class="rel-tag">GPU</span><span class="rel-tag">测量纪律</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.31.0">Release</a></div>
+<p class="rel-summary">全局变量访问提速 —— 读 IC 逐槽化 + const 直读缓存 + 函数声明绑定直读 + GPU 硬件信号闭环 —— 自 v0.30.0 起 <code>main</code> 累计 <strong>23 个提交</strong></p>
+<ul class="rel-points">
+<li>① <strong>性能（第三十三批）</strong>：全局读 IC 改逐槽版本 —— 免掉每次绑定写后的 256 槽整体清零；全局 const 绑定直读缓存 —— 热循环里的 const 读不再被 let 写打穿；语义闸门（8 场景）先行落库，生产改动前钉死基线可观察语义</li>
+<li>② <strong>性能（第三十四批）</strong>：全局函数声明绑定纳入绑定槽纪元直读缓存 —— <code>calls_hot</code> 的 fn 名读免 map 哈希；该批次第一版不达预期被 A/B <strong>证否并回撤</strong>，按直读缓存正确形态重做落地，负结果留痕</li>
+<li>③ <strong>GPU / CI</strong>：硬件信号闭环 + 硬件身份自动采集 —— 数字口径<strong>不可脱离环境</strong>，拒绝无硬件兜底冒充硬件收益；4K 基准口径订正与漂移复跑核销落 <code>docs/gpu-track-audit.md</code></li>
+<li>④ <strong>测量纪律</strong>：首帧前段立尺子 —— 12.9ms 查明是 X 首连抖动，<code>"total"</code> 不再作 A/B 指标；intcache 256→65535 按冷启动账暂缓；test262 CI 的 built-ins 产物名订正（合并地板此前读不到产物）</li>
+<li><strong>口径</strong>：本版未跑新 test262 批次，合规率维持 built-ins 82.4% / language 87.0% / 全量 84.7%；第三十四批复核产物归档（冷启动首帧 10ms / fib28 130ms / 三闸门绿）</li>
+<li>无公共 API 增删；npm 主包与 4 个移动端子包同号推进到 <code>0.31.0</code>（主包已发布并以产物自证：解包运行 <code>gox version</code> 报 <code>0.31.0</code>；四个移动端子包仍因 npm 上未配 Trusted Publishing 而 404，历史缺口）；<code>gox create</code> 模板仍写 <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
+
+<div class="rel-entry" id="v0-30-0>
 <h2>v0.30.0</h2>
 <div class="rel-meta"><span class="rel-date">2026-12-10</span><span class="rel-tag">修复</span><span class="rel-tag">GPU</span><span class="rel-tag">测试</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.30.0">Release</a></div>
 <p class="rel-summary">GPU 降级路径不再冻帧 —— 真窗口逐像素钉住「降级后每帧继续出图」 —— 自 v0.29.0 起 <code>main</code> 累计 <strong>5 个提交</strong></p>

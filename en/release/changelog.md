@@ -6,9 +6,9 @@ description: Every Gox release, one card per version — newest first, with rele
 # Changelog
 
 <div class="docs-version-banner" role="note">
-  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.30.0</b>.</span>
+  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.31.0</b>.</span>
   <a href="https://github.com/gox147/Gox/releases/latest">Latest release</a>
-  <a href="../release/#rel-highlights">What changed in 0.30.0</a>
+  <a href="../release/#rel-highlights">What changed in 0.31.0</a>
 </div>
 
 Every Gox release, **newest first**, one card per version. The card header carries the version, release date and tags;
@@ -25,6 +25,7 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 ## Version index
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-31-0">0.31.0</a><span>2026-12-11</span></li>
   <li><a href="./changelog#v0-30-0">0.30.0</a><span>2026-12-10</span></li>
   <li><a href="./changelog#v0-29-0">0.29.0</a><span>2026-12-09</span></li>
   <li><a href="./changelog#v0-28-0">0.28.0</a><span>2026-11-20</span></li>
@@ -61,7 +62,21 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 
 ## All versions
 
-<div class="rel-entry" id="v0-30-0">
+<div class="rel-entry" id="v0-31-0">
+<h2>0.31.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-11</span><span class="rel-tag">performance</span><span class="rel-tag">GPU</span><span class="rel-tag">measurement</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.31.0">Release notes</a></div>
+<p class="rel-summary">Faster global variable access — per-slot read IC, const direct-read cache, function-declaration binding direct read — plus a GPU hardware-signal loop in CI — <strong>23 commits</strong> on <code>main</code> since v0.30.0</p>
+<ul class="rel-points">
+<li>① <strong>Performance (batch 33)</strong>: the global read IC becomes per-slot — the 256-slot full reset after every binding write is gone; global const bindings gain a direct-read cache — const reads in hot loops are no longer broken by let writes; a semantic gate (8 scenarios) pinned the baseline observable semantics before the production change landed</li>
+<li>② <strong>Performance (batch 34)</strong>: global function-declaration bindings join the binding-slot epoch direct-read cache — the fn-name read in <code>calls_hot</code> skips the map hash; the first attempt was <strong>refuted by A/B and reverted</strong> (archived with its control group), then re-landed in the correct direct-read form</li>
+<li>③ <strong>GPU / CI</strong>: hardware-signal closed loop + automatic hardware identity collection — numbers must <strong>never be quoted out of environment context</strong>, "no-hardware fallback posing as hardware gains" is rejected; the 4K benchmark wording correction and drift re-run verification land in <code>docs/gpu-track-audit.md</code></li>
+<li>④ <strong>Measurement discipline</strong>: a ruler for the pre-first-frame segment — the 12.9ms turned out to be X first-connection jitter, <code>"total"</code> is no longer an A/B metric; intcache 256→65535 deferred on cold-start grounds; the test262 CI built-ins artefact name was fixed (the merge floor could not find the artefact)</li>
+<li><strong>Wording</strong>: no new test262 batch this release; compliance stays at built-ins 82.4% / language 87.0% / overall 84.7%; batch-34 review artefacts archived (cold-start first frame 10ms / fib28 130ms / three gates green)</li>
+<li>No public API added or removed; npm main package and the 4 mobile sub-packages move to <code>0.31.0</code> together (the main package is published and self-verified: unpacking it and running <code>gox version</code> reports <code>0.31.0</code>; the four mobile sub-packages still 404 on npm because no Trusted Publisher is configured — a pre-existing gap); the <code>gox create</code> template still writes <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
+
+<div class="rel-entry" id="v0-30-0>
 <h2>0.30.0</h2>
 <div class="rel-meta"><span class="rel-date">2026-12-10</span><span class="rel-tag">fix</span><span class="rel-tag">GPU</span><span class="rel-tag">testing</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.30.0">Release notes</a></div>
 <p class="rel-summary">Degraded GPU path no longer freezes the window — pinned down pixel by pixel on a real window — <strong>5 commits</strong> on <code>main</code> since v0.29.0</p>

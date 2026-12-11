@@ -1,102 +1,78 @@
 ---
 title: Latest Release
-description: The current Gox release, v0.30.0 — what changed, which numbers moved and where the known gaps are; full history lives in the changelog.
+description: The current Gox release, v0.31.0 — what changed, which numbers moved and where the known gaps are; full history lives in the changelog.
 ---
 
 # Latest Release
 
-Current release: **v0.30.0** (2026-12-10). This page covers the **most recent release only**; every earlier version is in the [changelog](/en/release/changelog).
+Current release: **v0.31.0** (2026-12-11). This page covers the **most recent release only**; every earlier version is in the [changelog](/en/release/changelog).
 
-::: tip Three ways to look up a version
-- **This site**: this page + the [changelog](/en/release/changelog) (everything, newest first)
-- **GitHub**: [Releases](https://github.com/gox147/Gox/releases) — the original notes, including checksums
-- **Command line**: `gox version` — prints the version, commit and toolchain; paste all four lines in a bug report
+::: tip Three ways to check the version
+- **This site**: this page + the [changelog](/en/release/changelog) (a full table, newest first)
+- **GitHub**: [Releases](https://github.com/gox147/Gox/releases) (original release notes, with checksums)
+- **Command line**: `gox version` — prints version, commit and build toolchain; paste those lines when reporting a bug
 :::
 
-## In 30 seconds
+## 30-second summary
 
 <div class="rel-table-wrap">
 
-| What you care about | The answer for this release |
+| Question | Answer this time |
 | --- | --- |
-| Is upgrading worth it | `npm i -g @goxjs/goxjs@latest` — one runtime fix: after the GPU swapchain **degrades permanently at runtime, the real window no longer freezes on a stale frame**; every later frame keeps going out through CPU blit. No API, script or GUI code changes |
-| Language conformance | **No new batch this release**; test262 stays at v0.29.0's built-ins **82.4%** / language **87.0%** / overall **84.7%** |
-| Performance | **No performance work, so no new numbers**; the added tests pin wiring correctness only and deliberately produce no perf figures |
-| Any pitfalls | No breaking changes; the degraded path is still verified under **Xvfb + software-adapter fallback conditions**, and the remaining real-GPU items are unchanged from the previous release |
+| Worth upgrading? | `npm i -g @goxjs/goxjs@latest` — a batch of runtime performance work: faster global variable access (per-slot read IC, const direct-read cache, function-declaration binding direct read). No API, script or GUI code changes |
+| Language compliance | No new batch this release; test262 stays at v0.29.0 levels — built-ins **82.4%** / language **87.0%** / overall **84.7%** |
+| Performance | The global read path no longer does a 256-slot full reset after every binding write; const reads and fn-name reads in hot loops skip the map hash. Batch-34 review: cold-start first frame **10ms** / fib28 **130ms** / three gates green |
+| Anything tricky? | No breaking changes; the function-declaration direct-read cache was once refuted by A/B and reverted, then re-landed in the correct form — the negative result is archived |
 
 </div>
 
 ## Highlights {#rel-highlights}
 
-### Degrading no longer freezes the window
+### Faster global variable access (batch 33)
 
-When `acquireSwap` fails at runtime, the wgpu backend **degrades permanently** (sets `swapBroken`). The promise is
-"degrade, not fail — the window must not stop updating because the GPU went sideways": from that moment on, every frame
-is delegated whole to `inner` (CPU blit).
+The global read IC becomes **per-slot** — the full 256-slot reset after every binding write is gone — and global
+const bindings gain a **direct-read cache** — const reads in hot loops are no longer broken by let writes.
+The semantic gate (8 scenarios) landed first, pinning the baseline observable semantics before the production change.
 
-The previous release only honoured that promise for **the failing frame** — the delegation lives in `acquireSwap`'s
-failure branch. After that, control still reached `ensureTargets`, so Gox kept rendering offscreen with no swapchain and
-then did an empty present: **the real window kept showing the last pre-degradation frame and the picture froze**. No
-crash, no error — a "alive but stale" failure, which is harder to notice than a crash.
+### Function-declaration binding direct-read cache (batch 34)
 
-This release moves the early return ahead of `ensureTargets` (`gfx/gpu/backend_wgpu.go`, **9 lines of production code**):
+Global **function-declaration bindings** join the binding-slot epoch direct-read cache — the fn-name read in
+`calls_hot` skips the map hash. This batch went through the full **refute → revert → archive → re-do** loop:
+the first attempt missed expectations, was refuted by A/B and reverted together with its control group; the
+re-work in the correct direct-read form passed the three gates (cold-start first frame 10ms / fib28 130ms).
 
-```go
-// Runtime permanent degradation (swapBroken): every later frame is delegated
-// whole to inner (CPU blit) — never offscreen render + empty present, which
-// would freeze the real window on a stale frame. Placed before
-// ensureTargets: degraded frames need no GPU target textures at all.
-if s.swapBroken && s.inner != nil {
-	s.inner.ShowRegions(img, rects)
-	return
-}
-```
+### GPU numbers never leave their environment (hardware-signal loop)
 
-### Two verification layers: semantics first, then pixels
+CI gains a hardware-signal closed loop with automatic hardware identity collection — measurement wording must
+**never be quoted out of environment context**; "no-hardware fallback posing as hardware gains" is rejected.
+The 4K benchmark wording correction and drift re-runs land in `docs/gpu-track-audit.md`.
 
-| Verification | What it pins | Result |
-| --- | --- | --- |
-| `TestSwapchainBrokenFallback` (fake `inner`) | Delegation **semantics**: 3 consecutive frames delegated one by one, same frame buffer, dirty regions intact | Pass |
-| `TestSwapchainX11WindowE2E` stage 4 (real window) | Delegation **result**: after degradation, push two frames with **swapped content**; `XGetImage` must read back the second one, pixel by pixel | **5/5** green in isolated processes |
+### Measurement discipline
 
-Two deliberate choices in stage 4:
-
-- **Swapped frame content** (orange/black, then black/orange) rules out "we happened to read a pre-degradation leftover" —
-  the read-back equals frame two only if CPU blit really keeps presenting after degradation;
-- **Equivalent injection**: the test lives in the same package as the backend and sets `s.swapBroken = true` plus calls
-  `degradeSwapchain()`, exactly the state change of `acquireSwap`'s failure branch, touching no production path.
-
-> **The caveat, stated plainly**: all of the above is the **Xvfb + software-adapter fallback configuration**; it pins wiring
-> correctness and produces no performance numbers. The remaining real-GPU items on the A path are unchanged.
-
-### Drift audit
-
-Before release the three tracks (`nogpu=none` / `wgpu=software` / `cgo=none`) were re-run as usual: `main` had drifted
-2 commits since `60895e6` (one of them, `4b80e27`, touched `ShowRegions` production code). Three-track regression, the
-26-component A/B (threshold 0), x11 e2e 5/5 and cross-compilation of 6 targets are all green, with
-`TestGPUPresentPixelExact` showing **0/120000** differing pixels — no drift, a pure audit window. The record lives in
-`docs/gpu-track-audit.md`.
+A ruler for the pre-first-frame segment: the 12.9ms "pre-segment cost" turned out to be **X first-connection
+jitter**, and `"total"` is no longer an A/B metric. intcache 256→65535 is deferred on cold-start grounds, and
+the test262 CI built-ins artefact name is fixed (the merge floor could not find the artefact).
 
 ## Compatibility
 
 | Item | Impact |
 | --- | --- |
-| Public API | Nothing added or removed; `ShowRegions` only behaves differently in the rare case where the GPU is already degraded (frozen frame → keeps presenting) |
-| Scripts | No breaking changes in this release |
-| npm | Main package and the four mobile sub-packages move to `0.30.0` together; the four mobile sub-packages still return **404** on npm (each needs its own Trusted Publisher configured on npmjs.com — an out-of-repo action, a pre-existing gap that does not affect installing the main package) |
-| Scaffolding | The `gox create` template keeps `@goxjs/goxjs: latest`, following npm's latest release |
+| Public API | Nothing added, nothing removed; global-read semantics unchanged (a gate pins the baseline observable semantics) |
+| Script code | No breaking changes this release |
+| npm | Main package and the four mobile sub-packages move to `0.31.0` together; the four mobile sub-packages still return **404** on npm (each needs its own Trusted Publisher configured on npmjs.com — an out-of-repo action, a pre-existing gap that does not affect installing the main package) |
+| Scaffolding | The `gox create` templates still declare `@goxjs/goxjs: latest` and follow the newest npm release |
 
 ## Upgrade
 
 ```bash
 npm i -g @goxjs/goxjs@latest
-gox version          # confirm version, commit and toolchain
+gox version          # confirm version, commit and build toolchain
 ```
 
-When reporting an issue, include the full four lines from `gox version` plus a minimal repro script.
+When reporting issues, attach the full four lines of `gox version` plus a minimal reproduction script.
 
-## Keep reading
+## Where to next
 
-- **Version by version** → [Changelog](/en/release/changelog)
-- **How the numbers are measured** → [Performance and Compliance Data](/en/guide/performance)
-- **Where Gox falls short** → [Limits & Common Pitfalls](/en/components/limits)
+- **Every version, one by one** → [Changelog](/en/release/changelog)
+- **How the numbers are measured** → [Performance & compliance data](/guide/performance)
+- **What does not work** → [Limits & common misconceptions](/components/limits)
