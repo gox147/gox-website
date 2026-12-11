@@ -76,7 +76,7 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 </ul>
 </div>
 
-<div class="rel-entry" id="v0-30-0>
+<div class="rel-entry" id="v0-30-0">
 <h2>0.30.0</h2>
 <div class="rel-meta"><span class="rel-date">2026-12-10</span><span class="rel-tag">fix</span><span class="rel-tag">GPU</span><span class="rel-tag">testing</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.30.0">Release notes</a></div>
 <p class="rel-summary">Degraded GPU path no longer freezes the window — pinned down pixel by pixel on a real window — <strong>5 commits</strong> on <code>main</code> since v0.29.0</p>

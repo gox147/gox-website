@@ -76,7 +76,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 </ul>
 </div>
 
-<div class="rel-entry" id="v0-30-0>
+<div class="rel-entry" id="v0-30-0">
 <h2>v0.30.0</h2>
 <div class="rel-meta"><span class="rel-date">2026-12-10</span><span class="rel-tag">修复</span><span class="rel-tag">GPU</span><span class="rel-tag">测试</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.30.0">Release</a></div>
 <p class="rel-summary">GPU 降级路径不再冻帧 —— 真窗口逐像素钉住「降级后每帧继续出图」 —— 自 v0.29.0 起 <code>main</code> 累计 <strong>5 个提交</strong></p>
