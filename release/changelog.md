@@ -6,9 +6,9 @@ description: Gox 全部版本的发版记录 —— 一版一卡，按时间倒�
 # 更新日志
 
 <div class="docs-version-banner" role="note">
-  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.31.0</b>。</span>
+  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.32.0</b>。</span>
   <a href="https://github.com/gox147/Gox/releases/latest">看最新发布</a>
-  <a href="../release/#rel-highlights">看 0.31.0 改了什么</a>
+  <a href="../release/#rel-highlights">看 0.32.0 改了什么</a>
 </div>
 
 Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是版本号、发版日期和标签，正文第一行是一句话摘要，
@@ -25,6 +25,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 ## 版本索引
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-32-0">v0.32.0</a><span>2026-12-12</span></li>
   <li><a href="./changelog#v0-31-0">v0.31.0</a><span>2026-12-11</span></li>
   <li><a href="./changelog#v0-30-0">v0.30.0</a><span>2026-12-10</span></li>
   <li><a href="./changelog#v0-29-0">v0.29.0</a><span>2026-12-09</span></li>
@@ -61,6 +62,20 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 </ul>
 
 ## 全部版本
+
+<div class="rel-entry" id="v0-32-0">
+<h2>v0.32.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-12</span><span class="rel-tag">性能</span><span class="rel-tag">Worker</span><span class="rel-tag">GPU</span><span class="rel-tag">测量纪律</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.32.0">Release</a></div>
+<p class="rel-summary">语句级赋值死值对消除 —— 每条赋值语句省 2 条指令 —— + Worker 并发口径设计与原型 + GPU 硬件可信「身份+后端」双闸门 —— 自 v0.31.0 起 <code>main</code> 累计 <strong>13 个提交</strong></p>
+<ul class="rel-points">
+<li>① <strong>性能（第三十六批）</strong>：语句级赋值死值对消除 —— 「表达式语句顶层且左目标是标识符」的赋值不再发射 DUP 与语句级 POP，每条赋值语句省 2 条指令，<code>props_hot</code> 指令总数 <strong>-10.5%</strong>；A/B 绑核口径 props_hot <strong>-6.27% / -7.95%</strong>（20/20 · 0/20，幅度为噪声底 5 倍以上达标）；fib28 回退 ~1.4% 如实入账（node 红线口径 5.27x → ~5.35x，红线结论不变）；语义闸门 7 场景先行落库</li>
+<li>② <strong>负结果留痕</strong>：discard 做成编译器级标志会泄漏进嵌套表达式（IIFE / 直接 eval 栈失衡 VM panic），改为<strong>显式参数</strong>收口，教训落 <code>docs/performance.md</code> §12.41；第三十五批 GET_PROP 单态直读 IC 被 A/B <strong>证否回撤</strong>，连同对照组记档</li>
+<li>③ <strong>Worker 并发（T2-0a 第一批，原型）</strong>：口径设计 + 可跑原型 —— goroutine + 每 Worker 独立 VM 实例 + channel 消息泵；值域 v0 深克隆；错误传播走 <code>onerror</code>；bench A/B 消息驱动 fib28 +1.9%（噪声内）、-race 口径 -1.9% 无负优化，消息往返 103.5µs/op；新增 <code>VM.Invoke</code>（Go 侧加法式入口，不触碰分派热路径）；正式实现待拍板，边界记录 <code>docs/worker-design.md</code> §4</li>
+<li>④ <strong>GPU（G-3）</strong>：硬件可信口径升级为<strong>身份 + wgpu 实际后端双闸门</strong> —— 拒绝软件兜底数字披显卡身份冒充硬件结论（身份 UNKNOWN 或 kind ≠ hardware 产出数字前 exit 1）；环境头诚实性订正 + 硬件 artifact 与身份声明同包归档；第十三窗口核销落 <code>docs/gpu-track-audit.md</code></li>
+<li><strong>口径</strong>：本版未跑新 test262 批次，合规率维持 built-ins 82.4% / language 87.0% / 全量 84.7%；2026-12-12 复核批归档 —— goja 判据 1.05x 维持达标、node 红线 4.89x（wall 口径，宿主漂移内），结论不变</li>
+<li>无公共 API 增删；npm 主包与 4 个移动端子包同号推进到 <code>0.32.0</code>（四个移动端子包仍因 npm 上未配 Trusted Publishing 而 404，历史缺口）；<code>gox create</code> 模板仍写 <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-31-0">
 <h2>v0.31.0</h2>

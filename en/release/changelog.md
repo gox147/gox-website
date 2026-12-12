@@ -6,9 +6,9 @@ description: Every Gox release, one card per version — newest first, with rele
 # Changelog
 
 <div class="docs-version-banner" role="note">
-  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.31.0</b>.</span>
+  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.32.0</b>.</span>
   <a href="https://github.com/gox147/Gox/releases/latest">Latest release</a>
-  <a href="../release/#rel-highlights">What changed in 0.31.0</a>
+  <a href="../release/#rel-highlights">What changed in 0.32.0</a>
 </div>
 
 Every Gox release, **newest first**, one card per version. The card header carries the version, release date and tags;
@@ -25,6 +25,7 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 ## Version index
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-32-0">0.32.0</a><span>2026-12-12</span></li>
   <li><a href="./changelog#v0-31-0">0.31.0</a><span>2026-12-11</span></li>
   <li><a href="./changelog#v0-30-0">0.30.0</a><span>2026-12-10</span></li>
   <li><a href="./changelog#v0-29-0">0.29.0</a><span>2026-12-09</span></li>
@@ -61,6 +62,20 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 </ul>
 
 ## All versions
+
+<div class="rel-entry" id="v0-32-0">
+<h2>0.32.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-12</span><span class="rel-tag">performance</span><span class="rel-tag">Worker</span><span class="rel-tag">GPU</span><span class="rel-tag">measurement</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.32.0">Release notes</a></div>
+<p class="rel-summary">Dead-value pair elimination for statement-level assignments — 2 fewer instructions per assignment — plus the Worker concurrency design and prototype, and the GPU hardware-trust identity+backend double gate — <strong>13 commits</strong> on <code>main</code> since v0.31.0</p>
+<ul class="rel-points">
+<li>① <strong>Performance (batch 36)</strong>: statement-level assignment dead-value pair elimination — assignments at the top level of an expression statement with an identifier target no longer emit DUP or the statement-level POP, 2 fewer instructions per assignment, <code>props_hot</code> instruction count down <strong>-10.5%</strong>; pinned-core A/B: props_hot <strong>-6.27% / -7.95%</strong> (20/20 · 0/20, well past the noise floor); fib28 regressed ~1.4% and is recorded as such (node red-line ratio 5.27x → ~5.35x, conclusion unchanged); the semantic gate (7 scenarios) landed first</li>
+<li>② <strong>Negative results archived</strong>: a compiler-level <code>discard</code> flag leaked into nested expressions (IIFE / direct <code>eval</code> stack imbalance → VM panic), so it became an <strong>explicit parameter</strong> — lesson in <code>docs/performance.md</code> §12.41; the batch-35 GET_PROP mono read IC was <strong>refuted by A/B and reverted</strong>, archived with its control group</li>
+<li>③ <strong>Worker concurrency (T2-0a batch 1, prototype)</strong>: wording design + runnable prototype — goroutine + one independent VM instance per Worker + a channel message pump; value domain v0 uses deep cloning; errors propagate to <code>onerror</code>; bench A/B: message-driven fib28 +1.9% (within noise), -race basis -1.9% — no negative optimisation, message round-trip 103.5µs/op; adds <code>VM.Invoke</code> (an additive Go-side entry that does not touch the dispatch hot path); formal implementation awaits sign-off, boundaries in <code>docs/worker-design.md</code> §4</li>
+<li>④ <strong>GPU (G-3)</strong>: the hardware-trust wording upgrades to an <strong>identity + actual wgpu backend double gate</strong> — fallback numbers wearing a GPU identity no longer pass (unknown identity or kind ≠ hardware fails before any number is produced); environment-header honesty corrected and hardware artifacts ship in the same package as the identity declaration; window 13 reconciliation lands in <code>docs/gpu-track-audit.md</code></li>
+<li><strong>Wording</strong>: no new test262 batch this release; compliance stays at built-ins 82.4% / language 87.0% / overall 84.7%; the 2026-12-12 review batch is archived — goja criterion holds at 1.05x, node red line 4.89x (wall-clock basis, within host drift), conclusion unchanged</li>
+<li>No public API added or removed; npm main package and the 4 mobile sub-packages move to <code>0.32.0</code> together (the four mobile sub-packages still 404 on npm because no Trusted Publisher is configured — a pre-existing gap); the <code>gox create</code> template still writes <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-31-0">
 <h2>0.31.0</h2>

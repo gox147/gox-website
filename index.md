@@ -147,7 +147,7 @@ go run ./packager counter.js --gui -o counter.exe   # 打包成独立 GUI 程序
 
 ## 版本与现状
 
-当前版本 **v0.31.0**（2026-12-11）。逐版记录见导航栏的 [**更新日志**](/release/changelog)，这一版改了什么见 [**最新发版**](/release/)。
+当前版本 **v0.32.0**（2026-12-12）。逐版记录见导航栏的 [**更新日志**](/release/changelog)，这一版改了什么见 [**最新发版**](/release/)。
 
 ::: info 已知缺口
 富文本(行内混排样式)尚未封装(虚拟化长列表已在 [`<scroll vlist>`](/components/layout#scroll) 落地) —— 表格 / 树 / tooltip / 图标 / spinner / tabs 等数据展示与反馈类组件已在 0.9.0 落地；原生能力层里依赖真机的部分（相机 / 定位 / 相册 / 权限）在桌面上诚实报 `unsupported`，移动端则由平台壳工程提供（Android 已模拟器实测、iOS 待验收、鸿蒙仍是桩）。逐项见[限制与常见误区](/components/limits)。
