@@ -6,9 +6,9 @@ description: Every Gox release, one card per version — newest first, with rele
 # Changelog
 
 <div class="docs-version-banner" role="note">
-  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.32.0</b>.</span>
+  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.33.0</b>.</span>
   <a href="https://github.com/gox147/Gox/releases/latest">Latest release</a>
-  <a href="../release/#rel-highlights">What changed in 0.32.0</a>
+  <a href="../release/#rel-highlights">What changed in 0.33.0</a>
 </div>
 
 Every Gox release, **newest first**, one card per version. The card header carries the version, release date and tags;
@@ -25,6 +25,7 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 ## Version index
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-33-0">0.33.0</a><span>2026-12-13</span></li>
   <li><a href="./changelog#v0-32-0">0.32.0</a><span>2026-12-12</span></li>
   <li><a href="./changelog#v0-31-0">0.31.0</a><span>2026-12-11</span></li>
   <li><a href="./changelog#v0-30-0">0.30.0</a><span>2026-12-10</span></li>
@@ -62,6 +63,20 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 </ul>
 
 ## All versions
+
+<div class="rel-entry" id="v0-33-0">
+<h2>0.33.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-13</span><span class="rel-tag">performance</span><span class="rel-tag">Worker</span><span class="rel-tag">GPU</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.33.0">Release notes</a></div>
+<p class="rel-summary">Worker concurrency batch 2 — a realm registry + parser bridge cuts 16-Worker concurrent realm creation by -41.6% then -35% — plus the GPU hardware-trust double gate landing as automated regression — <strong>9 commits</strong> on <code>main</code> since v0.32.0</p>
+<ul class="rel-points">
+<li>① <strong>Performance (T2-0a batch 2, part 1)</strong>: realm registry + parser fallback bridge — a 22-slot prototype registry so realms no longer rebuild built-in objects on their own, main path behaviour unchanged; 16-Worker concurrent realm creation <strong>6.60ms → 3.85ms (-41.6%)</strong>, bench artifacts in <code>bench-results/t2-0a-realm-bridge/</code></li>
+<li>② <strong>Performance (T2-0a batch 2, part 2)</strong>: SetupGlobalsRealm takes the write path and TypedArray/DataView join the realm, cutting 16-Worker concurrent realm creation again <strong>3.85ms → 3.1ms (-35%)</strong>, bench artifacts in <code>bench-results/t2-0a-batch2/</code>; formal Worker concurrency still awaits sign-off — all of this batch is internal infrastructure</li>
+<li>③ <strong>GPU (G-4)</strong>: the hardware-trust "identity + backend" double gate lands as automated regression — <code>scripts/test-gpu-hardware-gate.sh</code> pins the positive pass (S8) and both-fail full-cause collection (S9), CI PR-trigger path aligned; windows 14–17 drift re-runs reconciled — zero GPU drift, gates <strong>16/16</strong>, visual <strong>26/26 with 0 differing pixels</strong>, recorded in <code>docs/gpu-track-audit.md</code></li>
+<li>④ <strong>Docs</strong>: <code>docs/performance.md</code> gains the full performance-work wording (254 lines); the repo's website domain is re-pointed (14752222.github.io, now 404, → gox147.github.io)</li>
+<li><strong>Wording</strong>: no new test262 batch this release; compliance stays at built-ins 82.4% / language 87.0% / overall 84.7%</li>
+<li>No public API added or removed; npm main package and the 4 mobile sub-packages move to <code>0.33.0</code> together (the four mobile sub-packages still 404 on npm because no Trusted Publisher is configured — a pre-existing gap); the <code>gox create</code> template still writes <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-32-0">
 <h2>0.32.0</h2>

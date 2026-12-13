@@ -6,9 +6,9 @@ description: Gox 全部版本的发版记录 —— 一版一卡，按时间倒�
 # 更新日志
 
 <div class="docs-version-banner" role="note">
-  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.32.0</b>。</span>
+  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.33.0</b>。</span>
   <a href="https://github.com/gox147/Gox/releases/latest">看最新发布</a>
-  <a href="../release/#rel-highlights">看 0.32.0 改了什么</a>
+  <a href="../release/#rel-highlights">看 0.33.0 改了什么</a>
 </div>
 
 Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是版本号、发版日期和标签，正文第一行是一句话摘要，
@@ -25,6 +25,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 ## 版本索引
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-33-0">v0.33.0</a><span>2026-12-13</span></li>
   <li><a href="./changelog#v0-32-0">v0.32.0</a><span>2026-12-12</span></li>
   <li><a href="./changelog#v0-31-0">v0.31.0</a><span>2026-12-11</span></li>
   <li><a href="./changelog#v0-30-0">v0.30.0</a><span>2026-12-10</span></li>
@@ -62,6 +63,20 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 </ul>
 
 ## 全部版本
+
+<div class="rel-entry" id="v0-33-0">
+<h2>v0.33.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-13</span><span class="rel-tag">性能</span><span class="rel-tag">Worker</span><span class="rel-tag">GPU</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.33.0">Release</a></div>
+<p class="rel-summary">Worker 并发第二批 —— realm 注册表 + 解析器桥，16-Worker 并发建域 -41.6% 再 -35% —— + GPU 硬件可信双闸门自动化回归入库 —— 自 v0.32.0 起 <code>main</code> 累计 <strong>9 个提交</strong></p>
+<ul class="rel-points">
+<li>① <strong>性能（T2-0a 第二批·上）</strong>：realm 注册表 + 解析器回落桥 —— 22 原型槽位注册表，各 realm 不再各自重建内置对象，主路径零行为变化；16-Worker 并发建域 <strong>6.60ms → 3.85ms（-41.6%）</strong>，bench 产物落库 <code>bench-results/t2-0a-realm-bridge/</code></li>
+<li>② <strong>性能（T2-0a 第二批·下）</strong>：SetupGlobalsRealm 写通路 + TypedArray/DataView 入 realm 共享，16-Worker 并发建域再 <strong>3.85ms → 3.1ms（-35%）</strong>，bench 产物落库 <code>bench-results/t2-0a-batch2/</code>；Worker 并发正式实现仍待拍板，本批全部为内部基础设施</li>
+<li>③ <strong>GPU（G-4）</strong>：硬件可信「身份+后端」双闸门自动化回归入库 —— <code>scripts/test-gpu-hardware-gate.sh</code> 钉正向放行（S8）与双失败全因收集（S9），CI PR 触发路径对齐；第十四 ~ 十七窗口漂移复跑核销 —— GPU 面零漂移，闸门 <strong>16/16</strong>、视觉 <strong>26/26 差异 0</strong>，记录落 <code>docs/gpu-track-audit.md</code></li>
+<li>④ <strong>文档</strong>：<code>docs/performance.md</code> 补齐性能工作完整口径（254 行）；主仓官网域名归位（14752222.github.io 已 404 → gox147.github.io）</li>
+<li><strong>口径</strong>：本版未跑新 test262 批次，合规率维持 built-ins 82.4% / language 87.0% / 全量 84.7%</li>
+<li>无公共 API 增删；npm 主包与 4 个移动端子包同号推进到 <code>0.33.0</code>（四个移动端子包仍因 npm 上未配 Trusted Publishing 而 404，历史缺口）；<code>gox create</code> 模板仍写 <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-32-0">
 <h2>v0.32.0</h2>
