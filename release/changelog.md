@@ -6,9 +6,9 @@ description: Gox 全部版本的发版记录 —— 一版一卡，按时间倒�
 # 更新日志
 
 <div class="docs-version-banner" role="note">
-  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.33.0</b>。</span>
+  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.34.0</b>。</span>
   <a href="https://github.com/gox147/Gox/releases/latest">看最新发布</a>
-  <a href="../release/#rel-highlights">看 0.33.0 改了什么</a>
+  <a href="../release/#rel-highlights">看 0.34.0 改了什么</a>
 </div>
 
 Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是版本号、发版日期和标签，正文第一行是一句话摘要，
@@ -25,6 +25,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 ## 版本索引
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-34-0">v0.34.0</a><span>2026-12-14</span></li>
   <li><a href="./changelog#v0-33-0">v0.33.0</a><span>2026-12-13</span></li>
   <li><a href="./changelog#v0-32-0">v0.32.0</a><span>2026-12-12</span></li>
   <li><a href="./changelog#v0-31-0">v0.31.0</a><span>2026-12-11</span></li>
@@ -63,6 +64,20 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 </ul>
 
 ## 全部版本
+
+<div class="rel-entry" id="v0-34-0">
+<h2>v0.34.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-14</span><span class="rel-tag">性能</span><span class="rel-tag">GPU</span><span class="rel-tag">修复</span><span class="rel-tag">测量纪律</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.34.0">Release</a></div>
+<p class="rel-summary">启动性能 T3-5 四连批（建窗 InternAtom 流水化 <strong>-40.6%</strong>、键盘映射惰性化再 <strong>-9.5%</strong>）+ VM 整数装箱缓存扩容（大计数循环 <strong>-3.2%</strong>）+ GPU G-4 连堵三处 fail-open —— 自 v0.33.0 起 <code>main</code> 累计 <strong>24 个提交</strong></p>
+<ul class="rel-points">
+<li>① <strong>性能（T3-5 第二十八 ~ 三十一批）</strong>：建窗两次 <code>InternAtom</code> 流水化 —— 首帧同步往返 4→3 次，该段 <strong>-40.6%</strong>（12/15 轮）；键盘映射惰性化 —— 建窗往返 3→2 次，建窗段 <strong>-9.5%</strong>（10/15 轮）；首帧前段立尺子 —— 12.9ms 查明是 X 首连抖动，<code>"total"</code> 不再作 A/B 指标；合并后冷启动核销：首帧 11ms（n=12），与历史 8~11ms 区间一致</li>
+<li>② <strong>性能（T3-4）</strong>：整数装箱缓存 256→65535 —— 大计数循环 <strong>-3.2%</strong>（10/10 轮）；逐 opcode 成本表首次出数 —— fib28 <strong>12.86M 指令 / 7.9ns 每指令</strong>，指令份额表首次可读；超指令闸门立起来（默认关）</li>
+<li>③ <strong>GPU 修复（G-4 第十八 ~ 二十一窗口）</strong>：连堵三处 fail-open —— 占位身份、hardware job 跨命令吞码、占位身份带后缀 / CSV；S10 ~ S13 回归与静态守卫、变异自证配套落库，审计记录落 <code>docs/gpu-track-audit.md</code></li>
+<li>④ <strong>测量纪律</strong>：<code>fix(buildinfo)</code> 把跑批产物与源码改动分开 —— 跑一次基准不再让下一次构建变脏；fib28 合并后 +8.6% 回归信号被复核批<strong>证伪</strong>（+1.23%，n=12 交替，判为布局噪声；allocs/B 完全一致），证伪留痕；2026-12-14 两轮核销批闸门全绿（fib28 gox/goja 1.04x~1.07x、首帧 10ms）</li>
+<li><strong>口径</strong>：本版未跑新 test262 批次，合规率维持 built-ins 82.4% / language 87.0% / 全量 84.7%</li>
+<li>无公共 API 增删；npm 主包与 4 个移动端子包同号推进到 <code>0.34.0</code>（四个移动端子包仍因 npm 上未配 Trusted Publishing 而 404，历史缺口）；<code>gox create</code> 模板仍写 <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-33-0">
 <h2>v0.33.0</h2>

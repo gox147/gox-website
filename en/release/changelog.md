@@ -6,9 +6,9 @@ description: Every Gox release, one card per version — newest first, with rele
 # Changelog
 
 <div class="docs-version-banner" role="note">
-  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.33.0</b>.</span>
+  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.34.0</b>.</span>
   <a href="https://github.com/gox147/Gox/releases/latest">Latest release</a>
-  <a href="../release/#rel-highlights">What changed in 0.33.0</a>
+  <a href="../release/#rel-highlights">What changed in 0.34.0</a>
 </div>
 
 Every Gox release, **newest first**, one card per version. The card header carries the version, release date and tags;
@@ -25,6 +25,7 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 ## Version index
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-34-0">0.34.0</a><span>2026-12-14</span></li>
   <li><a href="./changelog#v0-33-0">0.33.0</a><span>2026-12-13</span></li>
   <li><a href="./changelog#v0-32-0">0.32.0</a><span>2026-12-12</span></li>
   <li><a href="./changelog#v0-31-0">0.31.0</a><span>2026-12-11</span></li>
@@ -63,6 +64,20 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 </ul>
 
 ## All versions
+
+<div class="rel-entry" id="v0-34-0">
+<h2>0.34.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-14</span><span class="rel-tag">performance</span><span class="rel-tag">GPU</span><span class="rel-tag">fix</span><span class="rel-tag">measurement</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.34.0">Release notes</a></div>
+<p class="rel-summary">Four consecutive T3-5 startup batches — window-creation <code>InternAtom</code> pipelining <strong>-40.6%</strong> plus lazy keymap <strong>-9.5%</strong> — VM integer-boxing cache widened (hot counting loops <strong>-3.2%</strong>) and three GPU fail-open holes plugged — <strong>24 commits</strong> on <code>main</code> since v0.33.0</p>
+<ul class="rel-points">
+<li>① <strong>Performance (T3-5 batches 28–31)</strong>: the two window-creation <code>InternAtom</code> round-trips are pipelined — first-frame synchronous round-trips 4→3, that segment <strong>-40.6%</strong> (12/15 runs); the keymap is made lazy — 3→2 round-trips, window-creation segment <strong>-9.5%</strong> (10/15 runs); a ruler for the pre-first-frame segment — the 12.9ms turned out to be X first-connection jitter, <code>"total"</code> no longer an A/B metric; post-merge cold-start reconciliation: first frame 11ms (n=12), consistent with the 8–11ms historical range</li>
+<li>② <strong>Performance (T3-4)</strong>: the integer-boxing cache widens 256→65535 — hot counting loops <strong>-3.2%</strong> (10/10 runs); a per-opcode cost table is published for the first time — fib28 <strong>12.86M instructions / 7.9ns per instruction</strong>; the superinstruction gate stands up (off by default)</li>
+<li>③ <strong>GPU fixes (G-4 windows 18–21)</strong>: three fail-open holes plugged — placeholder identity, hardware jobs swallowing codes across commands, and suffixed/CSV placeholder identity; S10–S13 regressions, static guards and mutation self-tests land alongside, audit trail in <code>docs/gpu-track-audit.md</code></li>
+<li>④ <strong>Measurement discipline</strong>: <code>fix(buildinfo)</code> separates bench artefacts from source changes — running a benchmark no longer dirties the next build; the post-merge fib28 +8.6% regression signal was <strong>refuted</strong> by a review batch (+1.23%, n=12 alternation — layout noise; allocs/B identical); two 2026-12-14 reconciliation batches pass all gates (fib28 gox/goja 1.04x–1.07x, first frame 10ms)</li>
+<li><strong>Wording</strong>: no new test262 batch this release; compliance stays at built-ins 82.4% / language 87.0% / overall 84.7%</li>
+<li>No public API added or removed; npm main package and the 4 mobile sub-packages move to <code>0.34.0</code> together (the four mobile sub-packages still 404 on npm because no Trusted Publisher is configured — a pre-existing gap); the <code>gox create</code> template still writes <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-33-0">
 <h2>0.33.0</h2>

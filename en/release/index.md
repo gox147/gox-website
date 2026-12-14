@@ -1,68 +1,67 @@
 ---
 title: Latest Release
-description: The current Gox release, v0.33.0 — what changed, which numbers moved and where the known gaps are; full history lives in the changelog.
+description: The current Gox release, v0.34.0 — what changed, which numbers moved and where the known gaps are; full history lives in the changelog.
 ---
 
 # Latest Release
 
-Current release: **v0.33.0** (2026-12-13). This page covers the **most recent release only**; every earlier version is in the [changelog](/en/release/changelog).
+Current release: **v0.34.0** (2026-12-14). This page covers the **most recent release only**; every earlier version is in the [changelog](/en/release/changelog).
 
 ::: tip Three ways to check the version
-- **This site**: this page + the [changelog](/en/release/changelog) (a full table, newest first)
+- **Website**: this page + the [changelog](/en/release/changelog) (the full newest-first table)
 - **GitHub**: [Releases](https://github.com/gox147/Gox/releases) (original release notes, with checksums)
-- **Command line**: `gox version` — prints version, commit and build toolchain; paste those lines when reporting a bug
+- **Command line**: `gox version` — prints the version, commit and build toolchain; attach these four lines when reporting bugs
 :::
 
-## 30-second summary
+## The 30-second version
 
 <div class="rel-table-wrap">
 
-| Question | Answer this time |
-| --- | --- | 
-| Worth upgrading? | `npm i -g @goxjs/goxjs@latest` — a batch of Worker/Realm runtime performance work: 16-Worker concurrent realm creation cut by **-41.6% (6.60→3.85ms)**, then another **-35% (5.2→3.1ms)**; no API, script or GUI code changes. Plus the GPU hardware-trust double gate landing as automated regression |
-| Language compliance | No new batch this release; test262 stays at v0.29.0 levels — built-ins **82.4%** / language **87.0%** / overall **84.7%** |
-| Performance | T2-0a batch 2, two steps: a realm registry + parser fallback bridge cuts 16-Worker concurrent realm creation from 6.60ms to **3.85ms (-41.6%)**; the SetupGlobalsRealm write path plus TypedArray/DataView joining the realm cuts it again to **3.1ms (-35%)**. Main path behaviour unchanged |
-| Anything tricky? | No breaking changes; the realm bridge is **internal infrastructure** (a 22-slot prototype registry + parser fallback bridge) with zero behaviour change on the main path; formal Worker concurrency still awaits sign-off and is not a public API |
+| What you care about | This release's answer |
+| --- | --- |
+| Is the upgrade worth it | `npm i -g @goxjs/goxjs@latest` — four consecutive startup batches (T3-5 batches 28–31): window-creation `InternAtom` pipelining **-40.6%**, lazy keymap another **-9.5%**; the VM integer-boxing cache widening gives hot counting loops **-3.2%**; three GPU fail-open holes plugged; zero changes to interfaces, scripts or GUI code |
+| Language compliance | No new batch this release; test262 stays at v0.29.0's built-ins **82.4%** / language **87.0%** / overall **84.7%** |
+| Performance | T3-5, four batches: `InternAtom` pipelining (first-frame sync round-trips 4→3, that segment **-40.6%**) → lazy keymap (3→2 round-trips, **-9.5%**) → a ruler for the pre-first-frame segment (the 12.9ms was X first-connection jitter); T3-4: integer-boxing cache 256→65535 (hot counting loops **-3.2%**), the per-opcode cost table published for the first time (fib28 12.86M instructions / 7.9ns each) |
+| Any traps | No breaking changes; the GPU side plugs "silent error swallowing on degraded paths" (placeholder identity / cross-command swallowing / suffixed CSV — three fail-open spots), i.e. robustness fixes; both bench gates pass on re-verification, and the fib28 regression signal was refuted as layout noise (archived) |
 
 </div>
 
 ## Highlights {#rel-highlights}
 
-### Worker concurrency, batch 2: realm registry + parser bridge (T2-0a)
+### Startup performance, T3-5 batches 28–31: pipelining the window-creation path
 
-Building on v0.32.0's wording design and prototype, this batch cuts the real cost of "16 Workers creating
-realms concurrently" by over 40%: a **22-slot prototype registry + parser fallback bridge** — realms no longer
-rebuild built-in objects on their own, sharing one prototype slot table, with the fallback bridge covering the
-few boundaries that need an independent parser. The main path is **behaviour-unchanged**. Bench A/B: 16-Worker
-concurrent realm creation **6.60ms → 3.85ms (-41.6%)**.
+Four consecutive batches compressing the window-creation path since v0.33.0:
 
-### Second step: SetupGlobalsRealm write path + TypedArray/DataView into the realm
+- **Batch 28**: the two window-creation `InternAtom` round-trips are pipelined — first-frame synchronous round-trips 4→3, that segment **-40.6%** (12/15 runs);
+- **Batch 29**: the keymap is made lazy — 3→2 round-trips, window-creation segment **-9.5%** (10/15 runs);
+- **Batch 30**: a ruler for the pre-first-frame segment — the 12.9ms turned out to be X first-connection jitter; `"total"` is no longer an A/B metric;
+- Post-merge cold-start reconciliation: first frame 11ms (n=12), consistent with the historical 8–11ms range — no regression.
 
-The second step of the same batch: `SetupGlobalsRealm` takes the write path and TypedArray/DataView join the
-realm's shared state, cutting 16-Worker concurrent realm creation again from 3.85ms to **3.1ms (-35%)**. Both
-steps have independent bench artifacts archived (`bench-results/t2-0a-*`) so the numbers can be re-derived.
-Formal Worker concurrency **still awaits sign-off**; everything in this batch is internal infrastructure.
+### VM performance, T3-4: integer-boxing cache widened + per-opcode cost table
 
-### GPU hardware trust: the double gate lands as automated regression (G-4)
+- **Batch 32**: the integer-boxing cache widens 256→65535 — hot counting loops **-3.2%** (10/10 runs);
+- **Pre-batch-3**: the per-opcode cost table is published for the first time — fib28 **12.86M instructions / 7.9ns per instruction**;
+- **Batch 33**: the superinstruction gate stands up (off by default) — later batches pass the gate before touching the dispatch path;
+- Negative results archived: the post-merge fib28 +8.6% regression signal was **refuted** by the 2026-12-13 review batch (+1.23% main vs branch, n=12 alternation, outliers dropped — layout noise; allocs/B identical).
 
-v0.32.0's "identity + actual wgpu backend" double gate is upgraded from a script to **automated regression in
-the repo**: `scripts/test-gpu-hardware-gate.sh` pins the positive pass (S8) and the both-fail full-cause
-collection (S9), and the CI PR-trigger path is aligned; drift re-runs for windows 14–17 are reconciled — the
-GPU surface shows **zero drift**, gates **16/16**, visual **26/26 with 0 differing pixels**, recorded in
-`docs/gpu-track-audit.md`.
+### GPU fixes (G-4 windows 18–21): three fail-open holes plugged
 
-### Measurement discipline & docs
+- **Window 18**: the placeholder-identity fail-open is plugged; double-gate regressions add S10 / S11;
+- **Window 20**: the hardware-job cross-command code-swallowing fail-open is plugged + an S12 static guard;
+- **Window 21**: the suffixed/CSV placeholder-identity fail-open is plugged + S13 regression and mutation self-test.
+All three are robustness fixes for "degraded/error paths silently passing"; the audit trail lands in `docs/gpu-track-audit.md`.
 
-All drift re-runs reconciled; `docs/performance.md` gains the full performance-work wording (254 lines); the
-repo's website domain is re-pointed (14752222.github.io → gox147.github.io).
+### Measurement discipline
+
+`fix(buildinfo)` separates bench artefacts from source changes — running a benchmark no longer dirties the next build; both 2026-12-14 reconciliation batches (0dc24df / daf1949) pass every gate: fib28 gox/goja 1.04x–1.07x (threshold 1.25), first frame 10ms (n=12).
 
 ## Compatibility
 
 | Item | Impact |
 | --- | --- |
-| Public API | Nothing added, nothing removed; the realm registry / parser fallback bridge are internal infrastructure with zero behaviour change on the main path |
+| Public API | Nothing added, nothing removed; the window pipelining / boxing cache / opcode cost table are all internal, with zero behaviour change on the main path |
 | Script code | No breaking changes this release |
-| npm | Main package and the four mobile sub-packages move to `0.33.0` together; the four mobile sub-packages still return **404** on npm (each needs its own Trusted Publisher configured on npmjs.com — an out-of-repo action, a pre-existing gap that does not affect installing the main package) |
+| npm | Main package and the four mobile sub-packages move to `0.34.0` together; the four mobile sub-packages still return **404** on npm (each needs its own Trusted Publisher configured on npmjs.com — an out-of-repo action, a pre-existing gap that does not affect installing the main package) |
 | Scaffolding | The `gox create` templates still declare `@goxjs/goxjs: latest` and follow the newest npm release |
 
 ## Upgrade
