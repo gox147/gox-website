@@ -6,9 +6,9 @@ description: Gox 全部版本的发版记录 —— 一版一卡，按时间倒�
 # 更新日志
 
 <div class="docs-version-banner" role="note">
-  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.34.0</b>。</span>
+  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.35.0</b>。</span>
   <a href="https://github.com/gox147/Gox/releases/latest">看最新发布</a>
-  <a href="../release/#rel-highlights">看 0.34.0 改了什么</a>
+  <a href="../release/#rel-highlights">看 0.35.0 改了什么</a>
 </div>
 
 Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是版本号、发版日期和标签，正文第一行是一句话摘要，
@@ -25,6 +25,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 ## 版本索引
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-35-0">v0.35.0</a><span>2026-12-15</span></li>
   <li><a href="./changelog#v0-34-0">v0.34.0</a><span>2026-12-14</span></li>
   <li><a href="./changelog#v0-33-0">v0.33.0</a><span>2026-12-13</span></li>
   <li><a href="./changelog#v0-32-0">v0.32.0</a><span>2026-12-12</span></li>
@@ -64,6 +65,18 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 </ul>
 
 ## 全部版本
+
+<div class="rel-entry" id="v0-35-0">
+<h2>v0.35.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-15</span><span class="rel-tag">GPU</span><span class="rel-tag">修复</span><span class="rel-tag">发版基建</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.35.0">Release</a></div>
+<p class="rel-summary">GPU G-4 第二十二 ~ 二十五窗口连堵四处 fail-open（S14 ~ S16 守卫与变异自证配套）+ 一条为 tag 发布补挂 macOS Release Assets 的辅助工作流 —— 三轮核销批闸门全绿</p>
+<ul class="rel-points">
+<li>① <strong>GPU 修复（G-4 第二十二 ~ 二十五窗口）</strong>：连堵四处 fail-open —— 跨脚本占位身份、真实异常占位身份、驱动错误句占位身份；S14 跨脚本静态守卫、S15 / S16 红绿变异自证配套落库，第二十四窗口补录审计证据链与全量核销复跑（闸门 38-0、六目标编译 6-0、26 组件像素 0）；审计记录落 <code>docs/gpu-track-audit.md</code></li>
+<li>② <strong>发版基建</strong>：新增一次性辅助工作流，为 tag 触发的发布补挂 macOS darwin Release Assets</li>
+<li>③ <strong>核销批</strong>：2026-12-14 20 时 ~ 12-15 08 时三轮闸门全绿 —— fib28 gox/goja 1.03x ~ 1.08x（阈值 1.25 内）、首帧 11~12ms（n=7），与历史区间一致，无回归</li>
+<li>无公共 API 增删；npm 主包与 4 个移动端子包同号推进到 <code>0.35.0</code>（四个移动端子包仍因 npm 上未配 Trusted Publishing 而 404，历史缺口）；<code>gox create</code> 模板仍写 <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-34-0">
 <h2>v0.34.0</h2>

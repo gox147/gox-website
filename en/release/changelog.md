@@ -6,9 +6,9 @@ description: Every Gox release, one card per version — newest first, with rele
 # Changelog
 
 <div class="docs-version-banner" role="note">
-  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.34.0</b>.</span>
+  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.35.0</b>.</span>
   <a href="https://github.com/gox147/Gox/releases/latest">Latest release</a>
-  <a href="../release/#rel-highlights">What changed in 0.34.0</a>
+  <a href="../release/#rel-highlights">What changed in 0.35.0</a>
 </div>
 
 Every Gox release, **newest first**, one card per version. The card header carries the version, release date and tags;
@@ -25,6 +25,7 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 ## Version index
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-35-0">0.35.0</a><span>2026-12-15</span></li>
   <li><a href="./changelog#v0-34-0">0.34.0</a><span>2026-12-14</span></li>
   <li><a href="./changelog#v0-33-0">0.33.0</a><span>2026-12-13</span></li>
   <li><a href="./changelog#v0-32-0">0.32.0</a><span>2026-12-12</span></li>
@@ -64,6 +65,18 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 </ul>
 
 ## All versions
+
+<div class="rel-entry" id="v0-35-0">
+<h2>0.35.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-15</span><span class="rel-tag">GPU</span><span class="rel-tag">fix</span><span class="rel-tag">release infra</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.35.0">Release notes</a></div>
+<p class="rel-summary">GPU G-4 windows 22–25 plug four more fail-open holes (with S14–S16 guards and mutation self-tests) + a helper workflow back-filling macOS Release Assets for tag releases — three reconciliation batches pass every gate</p>
+<ul class="rel-points">
+<li>① <strong>GPU fixes (G-4 windows 22–25)</strong>: four fail-open holes plugged — cross-script placeholder identity, real-exception placeholder identity, driver-error-handle placeholder identity; S14 cross-script static guard plus S15 / S16 red-green mutation self-tests land alongside; window 24 closes the audit evidence chain with a full reconciliation re-run (gates 38-0, six-target builds 6-0, 26 components 0 pixel diffs); audit trail in <code>docs/gpu-track-audit.md</code></li>
+<li>② <strong>Release infra</strong>: a one-off helper workflow back-fills the macOS darwin Release Assets for tag-triggered releases</li>
+<li>③ <strong>Reconciliation batches</strong>: 2026-12-14 20:00 → 12-15 08:00, three batches pass all gates — fib28 gox/goja 1.03x–1.08x (threshold 1.25), first frame 11–12ms (n=7), consistent with the historical range</li>
+<li>No public API added or removed; npm main package and the 4 mobile sub-packages move to <code>0.35.0</code> together (the four mobile sub-packages still 404 on npm because no Trusted Publisher is configured — a pre-existing gap); the <code>gox create</code> template still writes <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-34-0">
 <h2>0.34.0</h2>
