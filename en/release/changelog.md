@@ -6,9 +6,9 @@ description: Every Gox release, one card per version — newest first, with rele
 # Changelog
 
 <div class="docs-version-banner" role="note">
-  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.35.0</b>.</span>
+  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.36.0</b>.</span>
   <a href="https://github.com/gox147/Gox/releases/latest">Latest release</a>
-  <a href="../release/#rel-highlights">What changed in 0.35.0</a>
+  <a href="../release/#rel-highlights">What changed in 0.36.0</a>
 </div>
 
 Every Gox release, **newest first**, one card per version. The card header carries the version, release date and tags;
@@ -65,6 +65,19 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 </ul>
 
 ## All versions
+
+<div class="rel-entry" id="v0-36-0">
+<h2>0.36.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-16</span><span class="rel-tag">perf</span><span class="rel-tag">GPU</span><span class="rel-tag">measurement</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.36.0">Release notes</a></div>
+<p class="rel-summary">Integer locals switch to INC_LOCAL by default (props_hot / calls_hot <strong>-9.1%</strong>) + a real <code>DeclareGlobal</code> missing-version-bump bug fixed + GPU G-4 windows 26–27 plug two more mid-stream fail-open holes</p>
+<ul class="rel-points">
+<li>① <strong>Performance (T3-4 batch 37)</strong>: INC_LOCAL on by default — props_hot <strong>-9.1% / -11.1%</strong>, calls_hot <strong>-9.1% / -8.6%</strong> (archived in §12.46); plus fast rejection in the INC_LOCAL shape check and per-frame caching; the <code>DeclareGlobal</code> missing-version-bump bug fixed (gate red first, then green); a new <code>pairprobe</code> paired-shape census probe</li>
+<li>② <strong>Measurement discipline</strong>: a reconciliation batch fixes the wrong constant in the fib28 bytecode shape gate and wires it into CI (the previous value had been registered against the wrong tree since <code>80b4ab4</code>, staying red for nearly a month); batch 38's PUSH_SCOPE/POP_SCOPE NOP elimination is <strong>falsified</strong> and reverted (instructions -6.9% but wall gain below the noise floor, §12.47); the 2026-12-15 reconciliation batches pass every gate (fib28 gox/goja 1.07x–1.08x)</li>
+<li>③ <strong>GPU fixes (G-4 windows 26–27)</strong>: the mid-stream <code>error:</code> placeholder-identity fail-open is plugged (S17 mutation self-test) + the mid-stream negative-meaning placeholder-word fail-open is plugged (S18 regression 58/58); the §12.48.4 independent re-test keeps the shape gate green at gox/goja 1.12x / 1.07x</li>
+<li>No new test262 batch this release; compliance stays at built-ins 82.4% / language 87.0% / overall 84.7%</li>
+<li>No public API added or removed; npm main package and the 4 mobile sub-packages move to <code>0.36.0</code> together (the four mobile sub-packages still 404 on npm because no Trusted Publisher is configured — a pre-existing gap); the <code>gox create</code> template still writes <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-35-0">
 <h2>0.35.0</h2>

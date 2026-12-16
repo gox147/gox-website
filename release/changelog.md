@@ -6,9 +6,9 @@ description: Gox 全部版本的发版记录 —— 一版一卡，按时间倒�
 # 更新日志
 
 <div class="docs-version-banner" role="note">
-  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.35.0</b>。</span>
+  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.36.0</b>。</span>
   <a href="https://github.com/gox147/Gox/releases/latest">看最新发布</a>
-  <a href="../release/#rel-highlights">看 0.35.0 改了什么</a>
+  <a href="../release/#rel-highlights">看 0.36.0 改了什么</a>
 </div>
 
 Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是版本号、发版日期和标签，正文第一行是一句话摘要，
@@ -25,6 +25,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 ## 版本索引
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-36-0">v0.36.0</a><span>2026-12-16</span></li>
   <li><a href="./changelog#v0-35-0">v0.35.0</a><span>2026-12-15</span></li>
   <li><a href="./changelog#v0-34-0">v0.34.0</a><span>2026-12-14</span></li>
   <li><a href="./changelog#v0-33-0">v0.33.0</a><span>2026-12-13</span></li>
@@ -65,6 +66,19 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 </ul>
 
 ## 全部版本
+
+<div class="rel-entry" id="v0-36-0">
+<h2>v0.36.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-16</span><span class="rel-tag">性能</span><span class="rel-tag">GPU</span><span class="rel-tag">测量纪律</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.36.0">Release</a></div>
+<p class="rel-summary">VM 整数局部变量 INC_LOCAL 默认开启（props_hot / calls_hot <strong>-9.1%</strong>）+ <code>DeclareGlobal</code> 漏 bump version 真 bug 修复 + GPU G-4 第二十六 ~ 二十七窗口再堵两处句中 fail-open</p>
+<ul class="rel-points">
+<li>① <strong>性能（T3-4 第三十七批）</strong>：INC_LOCAL 旋钮默认开启 —— props_hot <strong>-9.1% / -11.1%</strong>、calls_hot <strong>-9.1% / -8.6%</strong> 达标（§12.46 落库）；配套 INC_LOCAL 形态判定快速拒绝 + 逐帧缓存；<code>DeclareGlobal</code> 漏 bump version 真 bug 修复（闸门先红后绿）；新增 <code>pairprobe</code> 配对形态普查探针</li>
+<li>② <strong>测量纪律</strong>：核销批修复 fib28 字节码形态闸门错误常量并纳入 CI（前值自 <code>80b4ab4</code> 起登记错树，红了近一个月无人发现）；第三十八批 PUSH_SCOPE/POP_SCOPE NOP 消除被<strong>证伪</strong> revert（指令数 -6.9% 但 wall 收益低于噪声底，§12.47 落库）；2026-12-15 核销批闸门全绿（fib28 gox/goja 1.07x ~ 1.08x）</li>
+<li>③ <strong>GPU 修复（G-4 第二十六 ~ 二十七窗口）</strong>：堵句中 <code>error:</code> 占位身份 fail-open（S17 变异自证）+ 句中负义占位词 fail-open（S18 回归 58/58）；§12.48.4 独立复测形态闸门绿，gox/goja 1.12x / 1.07x 达标带内</li>
+<li>口径：本版未跑新 test262 批次，合规率维持 built-ins 82.4% / language 87.0% / 全量 84.7%</li>
+<li>无公共 API 增删；npm 主包与 4 个移动端子包同号推进到 <code>0.36.0</code>（四个移动端子包仍因 npm 上未配 Trusted Publishing 而 404，历史缺口）；<code>gox create</code> 模板仍写 <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-35-0">
 <h2>v0.35.0</h2>
