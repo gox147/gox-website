@@ -6,9 +6,9 @@ description: Gox 全部版本的发版记录 —— 一版一卡，按时间倒�
 # 更新日志
 
 <div class="docs-version-banner" role="note">
-  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.36.0</b>。</span>
+  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.37.0</b>。</span>
   <a href="https://github.com/gox147/Gox/releases/latest">看最新发布</a>
-  <a href="../release/#rel-highlights">看 0.36.0 改了什么</a>
+  <a href="../release/#rel-highlights">看 0.37.0 改了什么</a>
 </div>
 
 Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是版本号、发版日期和标签，正文第一行是一句话摘要，
@@ -25,6 +25,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 ## 版本索引
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-37-0">v0.37.0</a><span>2026-12-17</span></li>
   <li><a href="./changelog#v0-36-0">v0.36.0</a><span>2026-12-16</span></li>
   <li><a href="./changelog#v0-35-0">v0.35.0</a><span>2026-12-15</span></li>
   <li><a href="./changelog#v0-34-0">v0.34.0</a><span>2026-12-14</span></li>
@@ -66,6 +67,18 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 </ul>
 
 ## 全部版本
+
+<div class="rel-entry" id="v0-37-0">
+<h2>v0.37.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-17</span><span class="rel-tag">GPU</span><span class="rel-tag">测量纪律</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.37.0">Release</a></div>
+<p class="rel-summary">GPU G-4 第二十八 ~ 三十窗口连堵三处句中 fail-open（无设备/未分配、缺失/不支持、空值/未初始化）+ 三轮性能复核批落库（§12.49 ~ §12.51）—— 引擎零运行时改动，微候选普查穷尽</p>
+<ul class="rel-points">
+<li>① <strong>GPU 修复（G-4 第二十八 ~ 三十窗口）</strong>：堵句中「无设备 / 未分配」信号 fail-open（S19 回归 66/66）+ 句中「缺失 / 不支持」信号 fail-open（S20 回归 72/72）+ 空值 / 未初始化哨兵身份 fail-open（S21 回归 78/78）—— GPU 降级路径在句中出现异常信号时不再 fail-open 放行占位身份</li>
+<li>② <strong>测量纪律（复核批 §12.49 ~ §12.51 落库，无运行时改动）</strong>：三轮独立复核批闸门全绿 —— fib28 gox/goja 1.05x ~ 1.13x 达标维持（阈值 1.25 内），gox/node 5.0 ~ 6.2x 红线结论不变；fib28 CPU/alloc 剖面探针裁定 —— <code>NewNumber</code> 占 alloc 56.4%（[-1, 256] 装箱缓存已覆盖，不可扩）、<code>Stack.Pop</code> 占 11% 为栈式机固有成本，夜间批尺度分派环微候选穷尽留痕</li>
+<li>③ <strong>口径</strong>：本版未跑新 test262 批次，合规率维持 built-ins 82.4% / language 87.0% / 全量 84.7%；冷启动首帧 0.64ms / 9ms 同带，无回归</li>
+<li>无公共 API 增删；npm 主包与 4 个移动端子包同号推进到 <code>0.37.0</code>（四个移动端子包仍因 npm 上未配 Trusted Publishing 而 404，历史缺口）；<code>gox create</code> 模板仍写 <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-36-0">
 <h2>v0.36.0</h2>

@@ -1,11 +1,11 @@
 ---
 title: Latest Release
-description: The current Gox release, v0.36.0 — what changed, which numbers moved and where the known gaps are; full history lives in the changelog.
+description: The current Gox release, v0.37.0 — what changed, which numbers moved and where the known gaps are; full history lives in the changelog.
 ---
 
 # Latest Release
 
-Current release: **v0.36.0** (2026-12-16). This page covers the **most recent release only**; every earlier version is in the [changelog](/en/release/changelog).
+Current release: **v0.37.0** (2026-12-17). This page covers the **most recent release only**; every earlier version is in the [changelog](/en/release/changelog).
 
 ::: tip Three ways to check the version
 - **Website**: this page + the [changelog](/en/release/changelog) (the full newest-first table)
@@ -19,40 +19,36 @@ Current release: **v0.36.0** (2026-12-16). This page covers the **most recent re
 
 | What you care about | This release's answer |
 | --- | --- |
-| Is the upgrade worth it | `npm i -g @goxjs/goxjs@latest` — integer local variables now use INC_LOCAL by default (props_hot / calls_hot measured **−9.1%**), and a real `DeclareGlobal` missing-version-bump bug is fixed; GPU G-4 windows 26–27 plug two more mid-stream fail-open holes; zero changes to interfaces, scripts or GUI code |
+| Is the upgrade worth it | `npm i -g @goxjs/goxjs@latest` — GPU G-4 windows 28–30 plug three more mid-stream fail-open holes (no-device/unassigned, not-present/unsupported, nil/uninitialized); three reconciliation batches are archived (§12.49–§12.51) with **zero engine runtime changes**; nothing changes for interfaces, scripts or GUI code |
 | Language compliance | No new batch this release; test262 stays at v0.29.0's built-ins **82.4%** / language **87.0%** / overall **84.7%** |
-| Performance | T3-4 batch 37 turns INC_LOCAL on by default — props_hot **−9.1% / −11.1%**, calls_hot **−9.1% / −8.6%**; batch 38's PUSH_SCOPE/POP_SCOPE NOP elimination is **falsified** and reverted (wall gain below the noise floor); reconciliation gates pass — fib28 gox/goja **1.07x–1.12x** (threshold 1.25), first frame **11–12ms**, no regression |
-| Any traps | No breaking changes; the fib28 bytecode shape-gate's wrong constant is fixed and wired into CI (it had been registered against the wrong tree for nearly a month) |
+| Performance | Reconciliation fib28 gox/goja **1.05x–1.13x** holds within the 1.25 threshold; gox/node **5.0–6.2x** — the red-line conclusion stands; cold-start first frame **0.64ms / 9ms** in-band; the fib28 CPU/alloc profile probe concludes the nightly-batch dispatch-ring micro-candidates are **exhausted**; no regression |
+| Any traps | No breaking changes; this is a pure gate-hardening + measurement-discipline release — the binaries behave exactly like v0.36.0 (only the version number and audit evidence differ) |
 
 </div>
 
 ## Highlights {#rel-highlights}
 
-### Performance (T3-4 batch 37): INC_LOCAL on by default + a real DeclareGlobal bug fixed
+### GPU fixes (G-4 windows 28–30): three more mid-stream fail-open holes plugged
 
-- **INC_LOCAL on by default**: props_hot **−9.1% / −11.1%**, calls_hot **−9.1% / −8.6%** (archived in §12.46); two enabling changes — fast rejection in the INC_LOCAL shape check + per-frame caching, removing a per-LOAD function call and a per-iteration O(function-body) scan;
-- **Real bug fix**: `DeclareGlobal` missing its version bump — the gate went red first, then green, with the trail archived;
-- **New tool**: `tools(bytecode)` pairprobe, a paired-shape census probe — compute the synthetic-gain ceiling before touching anything.
+- **Window 28**: the mid-stream "no device / unassigned" signal fail-open is plugged + S19 regression **66/66**;
+- **Window 29**: the mid-stream "not present / unsupported" signal fail-open is plugged + S20 regression **72/72**;
+- **Window 30**: the nil / uninitialized sentinel-identity fail-open is plugged + S21 regression **78/78**.
 
-### Measurement discipline
+All three land with regression cases; the GPU degraded path no longer fail-opens placeholder identity when anomalous signals appear mid-stream.
 
-- A reconciliation batch fixes the **wrong constant** in the fib28 bytecode shape gate and wires it into CI — the previous value had been registered against the wrong tree since `80b4ab4` and stayed red for nearly a month unnoticed;
-- Batch 38 (emitter skipping PUSH_SCOPE/POP_SCOPE runtime NOPs) counts −6.9% / −4.8% instructions, but the wall-clock gain is below the noise floor — **falsified and reverted** (archived in §12.47);
-- The 2026-12-15 reconciliation batches pass every gate: fib28 gox/goja 1.07x–1.08x (threshold 1.25).
+### Measurement discipline (reconciliation batches §12.49–§12.51 archived, no runtime changes)
 
-### GPU fixes (G-4 windows 26–27)
-
-- **Window 26**: the mid-stream `error:` placeholder-identity fail-open is plugged + S17 red/green mutation self-test;
-- **Window 27 (follow-up)**: the mid-stream negative-meaning placeholder-word fail-open is plugged + S18 regression **58/58**;
-- §12.48.4 independent re-test: the shape gate is green, gox/goja **1.12x / 1.07x** within the target band, gox/node **5.5–5.7x** — the red-line conclusion stands.
+- Three independent review batches across 2026-12-16 evening → 12-17 early morning: fib28 gox/goja **1.05x–1.13x** holds within target, check-bench passes all 8 criteria, 5 gate tests detect cleanly with all PASS;
+- The fib28 CPU / alloc profile probe concludes: `NewNumber` accounts for **56.4%** of allocations (the `[-1, 256]` boxing cache already covers it — not extensible) and `Stack.Pop` for **11%**, an inherent cost of a stack machine — the nightly-batch dispatch-ring **micro-candidates are exhausted**, trail archived;
+- Cold-start first frame **0.64ms / 9ms**, in-band, no regression.
 
 ## Compatibility
 
 | Item | Impact |
 | --- | --- |
-| Public API | Nothing added, nothing removed; this release covers VM local-variable performance work, gate fixes and GPU degraded-path robustness, with zero behaviour change on the main path |
+| Public API | Nothing added, nothing removed; this release covers GPU degraded-path gate hardening and measurement-discipline archiving with **zero runtime changes** — main-path behaviour is identical to v0.36.0 |
 | Script code | No breaking changes this release |
-| npm | Main package and the four mobile sub-packages move to `0.36.0` together; the four mobile sub-packages still return **404** on npm (each needs its own Trusted Publisher configured on npmjs.com — an out-of-repo action, a pre-existing gap that does not affect installing the main package) |
+| npm | Main package and the four mobile sub-packages move to `0.37.0` together; the four mobile sub-packages still return **404** on npm (each needs its own Trusted Publisher configured on npmjs.com — an out-of-repo action, a pre-existing gap that does not affect installing the main package) |
 | Scaffolding | The `gox create` templates still declare `@goxjs/goxjs: latest` and follow the newest npm release |
 
 ## Upgrade

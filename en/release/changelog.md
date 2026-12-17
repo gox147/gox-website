@@ -6,9 +6,9 @@ description: Every Gox release, one card per version — newest first, with rele
 # Changelog
 
 <div class="docs-version-banner" role="note">
-  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.36.0</b>.</span>
+  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.37.0</b>.</span>
   <a href="https://github.com/gox147/Gox/releases/latest">Latest release</a>
-  <a href="../release/#rel-highlights">What changed in 0.36.0</a>
+  <a href="../release/#rel-highlights">What changed in 0.37.0</a>
 </div>
 
 Every Gox release, **newest first**, one card per version. The card header carries the version, release date and tags;
@@ -25,6 +25,8 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 ## Version index
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-37-0">0.37.0</a><span>2026-12-17</span></li>
+  <li><a href="./changelog#v0-36-0">0.36.0</a><span>2026-12-16</span></li>
   <li><a href="./changelog#v0-35-0">0.35.0</a><span>2026-12-15</span></li>
   <li><a href="./changelog#v0-34-0">0.34.0</a><span>2026-12-14</span></li>
   <li><a href="./changelog#v0-33-0">0.33.0</a><span>2026-12-13</span></li>
@@ -65,6 +67,18 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 </ul>
 
 ## All versions
+
+<div class="rel-entry" id="v0-37-0">
+<h2>0.37.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-17</span><span class="rel-tag">GPU</span><span class="rel-tag">measurement</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.37.0">Release notes</a></div>
+<p class="rel-summary">GPU G-4 windows 28–30 plug three more mid-stream fail-open holes (no-device/unassigned, not-present/unsupported, nil/uninitialized) + three reconciliation batches archived (§12.49–§12.51) — zero engine runtime changes, micro-candidate census exhausted</p>
+<ul class="rel-points">
+<li>① <strong>GPU fixes (G-4 windows 28–30)</strong>: the mid-stream "no device / unassigned" signal fail-open is plugged (S19 regression 66/66) + the mid-stream "not present / unsupported" signal fail-open is plugged (S20 regression 72/72) + the nil / uninitialized sentinel-identity fail-open is plugged (S21 regression 78/78) — the GPU degraded path no longer fail-opens placeholder identity when anomalous signals appear mid-stream</li>
+<li>② <strong>Measurement discipline (reconciliation batches §12.49–§12.51 archived, no runtime changes)</strong>: three independent review batches pass every gate — fib28 gox/goja 1.05x–1.13x holds within target (threshold 1.25), gox/node 5.0–6.2x, the red-line conclusion stands; the fib28 CPU/alloc profile probe concludes — <code>NewNumber</code> accounts for 56.4% of allocations (the [-1, 256] boxing cache already covers it — not extensible) and <code>Stack.Pop</code> for 11%, an inherent cost of a stack machine; the nightly-batch dispatch-ring micro-candidates are exhausted, trail archived</li>
+<li>③ <strong>Wording</strong>: no new test262 batch this release; compliance stays at built-ins 82.4% / language 87.0% / overall 84.7%; cold-start first frame 0.64ms / 9ms, in-band, no regression</li>
+<li>No public API added or removed; npm main package and the 4 mobile sub-packages move to <code>0.37.0</code> together (the four mobile sub-packages still 404 on npm because no Trusted Publisher is configured — a pre-existing gap); the <code>gox create</code> template still writes <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-36-0">
 <h2>0.36.0</h2>
