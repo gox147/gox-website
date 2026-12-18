@@ -6,9 +6,9 @@ description: Gox 全部版本的发版记录 —— 一版一卡，按时间倒�
 # 更新日志
 
 <div class="docs-version-banner" role="note">
-  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.37.0</b>。</span>
+  <span>本站文档对应 <b>v0.15.0</b>，当前已发布 <b>v0.38.0</b>。</span>
   <a href="https://github.com/gox147/Gox/releases/latest">看最新发布</a>
-  <a href="../release/#rel-highlights">看 0.37.0 改了什么</a>
+  <a href="../release/#rel-highlights">看 0.38.0 改了什么</a>
 </div>
 
 Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是版本号、发版日期和标签，正文第一行是一句话摘要，
@@ -25,6 +25,7 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 ## 版本索引
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-38-0">v0.38.0</a><span>2026-12-18</span></li>
   <li><a href="./changelog#v0-37-0">v0.37.0</a><span>2026-12-17</span></li>
   <li><a href="./changelog#v0-36-0">v0.36.0</a><span>2026-12-16</span></li>
   <li><a href="./changelog#v0-35-0">v0.35.0</a><span>2026-12-15</span></li>
@@ -67,6 +68,17 @@ Gox 的发版记录，**按时间倒序**，一版一张卡片。卡片头部是
 </ul>
 
 ## 全部版本
+
+<div class="rel-entry" id="v0-38-0">
+<h2>v0.38.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-18</span><span class="rel-tag">测量纪律</span><span class="rel-tag">发版节奏</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.38.0">Release</a></div>
+<p class="rel-summary">GPU 闸门测试基建健壮性 —— 第三十三窗口 S24 把 S14 变异自证去业务文本耦合；引擎零运行时改动，纯发版节奏版</p>
+<ul class="rel-points">
+<li>① <strong>测试基建（G-4 第三十三窗口 S24）</strong>：S14 变异自证去业务文本耦合 —— GPU 闸门的变异自证测试不再绑定具体业务文本，基建更健壮（纯测试侧改动，无业务行为变化）</li>
+<li>② <strong>口径</strong>：本版未跑新 test262 批次，合规率维持 built-ins 82.4% / language 87.0% / 全量 84.7%；性能结论与 v0.37.0 相同，无回归</li>
+<li>无公共 API 增删；npm 主包与 4 个移动端子包同号推进到 <code>0.38.0</code>（四个移动端子包仍因 npm 上未配 Trusted Publishing 而 404，历史缺口）；<code>gox create</code> 模板仍写 <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-37-0">
 <h2>v0.37.0</h2>

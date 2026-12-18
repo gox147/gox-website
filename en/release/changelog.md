@@ -6,9 +6,9 @@ description: Every Gox release, one card per version — newest first, with rele
 # Changelog
 
 <div class="docs-version-banner" role="note">
-  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.37.0</b>.</span>
+  <span>These docs describe <b>v0.15.0</b>; the current release is <b>v0.38.0</b>.</span>
   <a href="https://github.com/gox147/Gox/releases/latest">Latest release</a>
-  <a href="../release/#rel-highlights">What changed in 0.37.0</a>
+  <a href="../release/#rel-highlights">What changed in 0.38.0</a>
 </div>
 
 Every Gox release, **newest first**, one card per version. The card header carries the version, release date and tags;
@@ -25,6 +25,7 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 ## Version index
 
 <ul class="rel-index">
+  <li><a href="./changelog#v0-38-0">0.38.0</a><span>2026-12-18</span></li>
   <li><a href="./changelog#v0-37-0">0.37.0</a><span>2026-12-17</span></li>
   <li><a href="./changelog#v0-36-0">0.36.0</a><span>2026-12-16</span></li>
   <li><a href="./changelog#v0-35-0">0.35.0</a><span>2026-12-15</span></li>
@@ -67,6 +68,17 @@ Only **shipped versions** appear here. For the current release, see [Latest Rele
 </ul>
 
 ## All versions
+
+<div class="rel-entry" id="v0-38-0">
+<h2>0.38.0</h2>
+<div class="rel-meta"><span class="rel-date">2026-12-18</span><span class="rel-tag">measurement</span><span class="rel-tag">cadence</span><a class="rel-link" href="https://github.com/gox147/Gox/releases/tag/v0.38.0">Release notes</a></div>
+<p class="rel-summary">GPU gate test-infra robustness — G-4 window 33, task S24 decouples the S14 mutation self-verification from business text; zero engine runtime changes, a pure release-cadence version</p>
+<ul class="rel-points">
+<li>① <strong>Test infrastructure (G-4 window 33, task S24)</strong>: the S14 mutation self-verification is decoupled from business text — the GPU gate's mutation self-verification tests no longer bind to specific business copy, making the infrastructure more robust (test-side only, no behaviour change)</li>
+<li>② <strong>Wording</strong>: no new test262 batch this release; compliance stays at built-ins 82.4% / language 87.0% / overall 84.7%; performance conclusions are the same as v0.37.0, no regression</li>
+<li>No public API added or removed; npm main package and the 4 mobile sub-packages move to <code>0.38.0</code> together (the four mobile sub-packages still 404 on npm because no Trusted Publisher is configured — a pre-existing gap); the <code>gox create</code> template still writes <code>@goxjs/goxjs: latest</code></li>
+</ul>
+</div>
 
 <div class="rel-entry" id="v0-37-0">
 <h2>0.37.0</h2>
